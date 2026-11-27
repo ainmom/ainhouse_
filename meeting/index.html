@@ -4,126 +4,190 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AI 회의실</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --cream:#FFF6EE; --white:#FFFFFF; --brown:#4A3B35; --brown-soft:#7A6A62;
-    --line:#F0E2D6; --coral:#FFB4A2; --coral-dark:#F98E77;
-    --claude:#F4D3C4; --claude-ink:#B8532F;
-    --gpt:#CDEBD6; --gpt-ink:#2E7D4F;
-    --gemini:#D6E4F7; --gemini-ink:#3466A8;
-    --me:#FFE9A8; --me-ink:#8A6A00;
-    --sum:#EFE4F5; --sum-ink:#7A4B8F;
-    --err:#FFE1E1; --err-ink:#B3261E;
-    --shadow:0 8px 24px rgba(74,59,53,0.08);
+    --bg:#F6F1E7; --card:#FFFDF9; --chat-bg:#EFE8DC; --brown:#2F2419; --brown-soft:#7C6B58;
+    --line:#E6DCCB; --accent:#7C4A1E; --accent-dark:#5C3412;
+    --claude-bg:#FFF5F2; --claude-bd:#F3CFC4; --claude-ink:#B8532F; --claude-dot:#F4D3C4;
+    --gpt-bg:#F2FBF5; --gpt-bd:#CBE7D4; --gpt-ink:#246B43; --gpt-dot:#CDEBD6;
+    --gemini-bg:#F2F7FF; --gemini-bd:#CCDEF7; --gemini-ink:#2C5CA0; --gemini-dot:#D6E4F7;
+    --me-bg:#7C4A1E; --me-ink:#FFFFFF; --me-dot:#FFE9A8;
+    --sum-bg:#FAF5FF; --sum-bd:#E5D4F2; --sum-ink:#6B3E82; --sum-dot:#EFE4F5;
+    --err:#FFE8E8; --err-ink:#B3261E;
+    --shadow:0 6px 20px rgba(72,48,22,0.07);
   }
-  @media (prefers-color-scheme: dark){
-    :root:not([data-theme="light"]){
-      --cream:#1F1A17; --white:#2A2420; --brown:#F3E9E2; --brown-soft:#C2B3A9;
-      --line:#3D342E; --coral:#C9705B; --coral-dark:#E08A74;
-      --claude:#4A2E23; --claude-ink:#F2B49B;
-      --gpt:#23402E; --gpt-ink:#9AD9AF;
-      --gemini:#24344A; --gemini-ink:#A8C6F0;
-      --me:#4A3F1A; --me-ink:#F2D77A;
-      --sum:#3A2C42; --sum-ink:#D9B8E8;
-      --err:#4A2222; --err-ink:#FFB4AB;
-      --shadow:0 8px 24px rgba(0,0,0,0.3);
-    }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--bg); color:var(--brown);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR",sans-serif;
+    line-height:1.55; padding:14px 12px 70px;
   }
-  *{box-sizing:border-box}
-  html,body{margin:0;padding:0}
-  body{background:var(--cream);color:var(--brown);font-family:'Noto Sans KR',sans-serif;line-height:1.6;padding:24px 16px 80px}
-  .wrap{max-width:760px;margin:0 auto}
-  h1{font-family:'Jua',sans-serif;font-weight:400;font-size:34px;margin:0 0 4px;text-align:center}
-  .sub{text-align:center;color:var(--brown-soft);margin:0 0 24px}
-  .card{background:var(--white);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:20px;margin-bottom:16px}
-  .card h2{font-family:'Jua',sans-serif;font-weight:400;font-size:22px;margin:0 0 12px}
-  label{display:block;font-weight:700;font-size:14px;margin:10px 0 4px}
-  input,textarea,select{width:100%;font:inherit;color:var(--brown);background:var(--cream);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
-  textarea{resize:vertical;min-height:70px}
-  .hint{font-size:13px;color:var(--brown-soft);margin:4px 0 0}
-  .ai{border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-top:12px}
-  .ai-head{display:flex;align-items:center;gap:8px;font-weight:700}
-  .dot{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700;flex:none}
-  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-  @media (max-width:560px){.grid2{grid-template-columns:1fr}}
-  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-  .row > *{flex:1 1 auto}
-  button{font:inherit;font-weight:700;border:0;border-radius:14px;padding:12px 18px;cursor:pointer;background:var(--coral);color:#3A231C}
-  button:hover{background:var(--coral-dark)}
-  button.ghost{background:transparent;border:1px solid var(--line);color:var(--brown)}
-  button:disabled{opacity:.5;cursor:not-allowed}
-  details summary{cursor:pointer;color:var(--brown-soft);font-size:14px;margin-top:8px}
-  .check{display:flex;align-items:center;gap:8px;font-weight:400;font-size:14px;margin-top:12px}
-  .check input{width:auto}
-  #log{display:flex;flex-direction:column;gap:12px}
-  .msg{display:flex;gap:10px;align-items:flex-start}
-  .bubble{border-radius:16px;padding:10px 14px;white-space:pre-wrap;word-break:break-word;flex:1;min-width:0}
-  .who{font-weight:700;font-size:13px;margin-bottom:2px}
-  .round{text-align:center;font-family:'Jua',sans-serif;color:var(--brown-soft);margin:8px 0 0}
-  .typing{color:var(--brown-soft);font-style:italic}
-  .empty{color:var(--brown-soft);text-align:center;padding:20px 0}
-  .c-claude{background:var(--claude);color:var(--claude-ink)} .b-claude{background:var(--claude)}
-  .c-gpt{background:var(--gpt);color:var(--gpt-ink)} .b-gpt{background:var(--gpt)}
-  .c-gemini{background:var(--gemini);color:var(--gemini-ink)} .b-gemini{background:var(--gemini)}
-  .c-me{background:var(--me);color:var(--me-ink)} .b-me{background:var(--me)}
-  .c-sum{background:var(--sum);color:var(--sum-ink)} .b-sum{background:var(--sum)}
-  .b-err{background:var(--err);color:var(--err-ink)} .c-err{background:var(--err);color:var(--err-ink)}
-  .status{font-size:14px;color:var(--brown-soft);min-height:1.6em;margin-top:8px}
+  .wrap{max-width:540px; margin:0 auto;}
+
+  /* Top Header */
+  .topbar{display:flex; align-items:center; justify-content:space-between; gap:10px; padding:4px 2px 10px;}
+  .topbar-left h1{font-size:20px; font-weight:800; margin:0; letter-spacing:-0.3px; display:flex; align-items:center; gap:6px;}
+  .sub{font-size:12px; color:var(--brown-soft); margin:2px 0 0;}
+  .cfg-btn{
+    border:1px solid var(--line); background:var(--card); color:var(--brown);
+    border-radius:999px; padding:7px 12px; font-size:12px; font-weight:700;
+    cursor:pointer; white-space:nowrap; box-shadow:0 2px 6px rgba(0,0,0,0.04);
+  }
+  .cfg-btn.open{background:var(--accent); color:#fff; border-color:var(--accent);}
+
+  /* Roster chips */
+  .roster{display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px;}
+  .r-chip{
+    display:inline-flex; align-items:center; gap:5px; padding:4px 10px;
+    border-radius:999px; font-size:11.5px; font-weight:700;
+    background:var(--card); border:1px solid var(--line); color:var(--brown-soft);
+  }
+  .r-chip.on{color:var(--brown); border-color:#bbf7d0; background:#f0fdf4;}
+  .r-dot{width:7px; height:7px; border-radius:50%; background:#d1d5db;}
+  .r-chip.on .r-dot{background:#16a34a; box-shadow:0 0 0 3px rgba(22,163,74,0.18);}
+
+  .card{background:var(--card); border:1px solid var(--line); border-radius:20px; box-shadow:var(--shadow); padding:15px; margin-bottom:12px;}
+  .card h2{font-size:15.5px; font-weight:800; margin:0 0 8px; letter-spacing:-0.2px;}
+  label{display:block; font-weight:700; font-size:12.5px; margin:10px 0 4px; color:var(--brown);}
+  input,textarea,select{
+    width:100%; font:inherit; font-size:13.5px; color:var(--brown);
+    background:#FAF6EF; border:1px solid var(--line); border-radius:12px; padding:9px 12px; outline:none;
+  }
+  input:focus,textarea:focus{border-color:var(--accent); background:#fff;}
+  textarea{resize:vertical; min-height:66px;}
+  .hint{font-size:12px; color:var(--brown-soft); margin:4px 0 0;}
+  .ai{border:1px solid var(--line); border-radius:14px; padding:11px 12px; margin-top:10px; background:#FCF9F4;}
+  .ai-head{display:flex; align-items:center; gap:8px; font-weight:800; font-size:13.5px;}
+  .dot{width:30px; height:30px; border-radius:50%; display:grid; place-items:center; font-size:13px; font-weight:800; flex:none; border:1.5px solid #fff; box-shadow:0 2px 5px rgba(0,0,0,0.06);}
+  .grid2{display:grid; grid-template-columns:1fr 1fr; gap:8px;}
+  .row{display:flex; gap:8px; flex-wrap:wrap; align-items:center;}
+  .row > *{flex:1 1 auto;}
+  button{
+    font:inherit; font-size:13.5px; font-weight:700; border:0; border-radius:12px;
+    padding:10px 14px; cursor:pointer; background:var(--accent); color:#fff;
+  }
+  button:hover{background:var(--accent-dark);}
+  button.ghost{background:#FAF6EF; border:1px solid var(--line); color:var(--brown);}
+  button.ghost:hover{background:#F1E9DC;}
+  button:disabled{opacity:.45; cursor:not-allowed;}
+  details summary{cursor:pointer; color:var(--brown-soft); font-size:12.5px; margin-top:6px;}
+  .check{display:flex; align-items:center; gap:8px; font-weight:500; font-size:12.5px; margin-top:10px; color:var(--brown-soft);}
+  .check input{width:auto;}
+
+  /* Chatroom Log */
+  .chat-card{padding:12px; background:var(--chat-bg); border:1px solid var(--line); border-radius:22px; box-shadow:var(--shadow); margin-bottom:12px;}
+  .chat-head{display:flex; justify-content:space-between; align-items:center; padding:2px 4px 10px;}
+  .chat-head h2{margin:0; font-size:15px; font-weight:800;}
+  #log{display:flex; flex-direction:column; gap:12px; min-height:140px; max-height:62vh; overflow-y:auto; padding:4px 2px 8px;}
+
+  .msg{display:flex; gap:8px; align-items:flex-start;}
+  .msg.me{flex-direction:row-reverse;}
+  .msg-col{display:flex; flex-direction:column; max-width:84%; min-width:0;}
+  .msg.me .msg-col{align-items:flex-end;}
+  .who{font-weight:800; font-size:11.5px; margin:0 0 3px 4px; color:var(--brown-soft); display:flex; align-items:center; gap:5px;}
+  .msg.me .who{margin:0 4px 3px 0;}
+  .bubble{
+    border-radius:4px 16px 16px 16px; padding:10px 13px;
+    font-size:13.5px; line-height:1.62; word-break:break-word;
+    border:1px solid var(--line); box-shadow:0 2px 8px rgba(47,36,25,0.04);
+  }
+  .msg.me .bubble{
+    border-radius:16px 4px 16px 16px; border-color:transparent;
+    background:var(--me-bg); color:var(--me-ink);
+  }
+  .msg.sum .msg-col{max-width:100%; width:100%;}
+  .msg.sum .bubble{border-radius:16px; padding:12px 14px;}
+  .bubble strong{font-weight:800;}
+  .bubble p{margin:0 0 6px;}
+  .bubble p:last-child{margin-bottom:0;}
+
+  .round{
+    align-self:center; background:rgba(255,253,249,0.82); border:1px solid var(--line);
+    border-radius:999px; padding:3px 12px; font-size:11.5px; font-weight:700; color:var(--brown-soft);
+    margin:4px 0;
+  }
+  .typing{color:var(--brown-soft); font-style:italic;}
+  .empty{color:var(--brown-soft); text-align:center; padding:36px 10px; font-size:13px;}
+
+  .c-claude{background:var(--claude-dot); color:var(--claude-ink);}
+  .b-claude{background:var(--claude-bg); border-color:var(--claude-bd);}
+  .c-gpt{background:var(--gpt-dot); color:var(--gpt-ink);}
+  .b-gpt{background:var(--gpt-bg); border-color:var(--gpt-bd);}
+  .c-gemini{background:var(--gemini-dot); color:var(--gemini-ink);}
+  .b-gemini{background:var(--gemini-bg); border-color:var(--gemini-bd);}
+  .c-me{background:var(--me-dot); color:#7C4A1E;}
+  .c-sum{background:var(--sum-dot); color:var(--sum-ink);}
+  .b-sum{background:var(--sum-bg); border-color:var(--sum-bd);}
+  .b-err{background:var(--err); border-color:#f5c2c7; color:var(--err-ink);}
+  .c-err{background:var(--err); color:var(--err-ink);}
+
+  .chat-composer{margin-top:8px; padding-top:10px; border-top:1px solid rgba(124,107,88,0.18);}
+  .status{font-size:12.5px; color:var(--brown-soft); min-height:1.4em; margin-top:6px; font-weight:600;}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <h1>🪑 AI 회의실</h1>
-  <p class="sub">Claude · ChatGPT · Gemini가 한 방에 모여 의견을 나눕니다</p>
+  <div class="topbar">
+    <div class="topbar-left">
+      <h1>🪑 AI 회의실</h1>
+      <p class="sub">Claude · ChatGPT · Gemini 실시간 단톡 회의</p>
+    </div>
+    <button id="toggleCfgBtn" class="cfg-btn" type="button">⚙️ 키·지침 설정</button>
+  </div>
 
-  <div class="card">
-    <h2>1. 참석자 정하기</h2>
-    <p class="hint">API 키를 넣은 AI만 회의에 참석합니다. 키는 이 브라우저에서 각 AI 회사로만 전송됩니다.</p>
-    <div id="aiList"></div>
-    <label class="check"><input type="checkbox" id="remember"> 이 컴퓨터 브라우저에 키 기억하기 (공용 컴퓨터에서는 끄세요)</label>
+  <div class="roster" id="roster"></div>
+
+  <div id="settingsPanel">
+    <div class="card">
+      <h2>1. 참석자 &amp; API 키</h2>
+      <p class="hint">API 키를 넣은 AI만 회의에 참석합니다. 키는 이 브라우저에만 저장돼요.</p>
+      <div id="aiList"></div>
+      <label class="check"><input type="checkbox" id="remember"> 이 브라우저에 API 키 저장하기</label>
+    </div>
+
+    <div class="card">
+      <h2>2. 공통 기본 지침 (자동 저장)</h2>
+      <p class="hint">여기에 내 상황이나 답변 기준을 적어두면, 매 회의마다 모든 AI가 읽고 시작해요.</p>
+      <label for="baseGuide">내 배경 · 소통 기준</label>
+      <textarea id="baseGuide" placeholder="예) 아인하우스(육아·생활용품 공구) 운영 중. 무조건 동의·칭찬 금지, 단점과 현실적 대안을 직설적으로 짚어줄 것."></textarea>
+    </div>
   </div>
 
   <div class="card">
-    <h2>1-1. 공통 기본 지침 (선택 · 자동 저장)</h2>
-    <p class="hint">여기에 내 상황이나 답변 기준을 적어두면, 이 브라우저에 저장되어 매 회의마다 모든 AI가 읽고 시작합니다.</p>
-    <label for="baseGuide">내 배경 · 소통 기준</label>
-    <textarea id="baseGuide" placeholder="예) 아인하우스(육아·생활용품 공구) 운영 중. 무조건 동의·칭찬 금지, 단점과 현실적 대안을 직설적으로 짚어줄 것."></textarea>
-  </div>
-
-  <div class="card">
-    <h2>2. 회의 주제</h2>
-    <label for="topic">무엇에 대해 이야기할까요?</label>
-    <textarea id="topic" placeholder="예) 초등학생 아이 용돈, 얼마를 어떻게 주는 게 좋을까?"></textarea>
-    <div class="grid2">
+    <h2>📌 회의 주제</h2>
+    <textarea id="topic" placeholder="예) 이번 주 공구 릴스 후킹 문구 3가지 같이 짜줘"></textarea>
+    <div class="grid2" style="margin-top:6px">
       <div>
-        <label for="rounds">몇 바퀴 돌까요?</label>
+        <label for="rounds">토론 바퀴</label>
         <select id="rounds"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option></select>
       </div>
       <div>
-        <label for="length">한 번 발언 길이</label>
+        <label for="length">발언 길이</label>
         <select id="length"><option value="2~3문장">짧게 (2~3문장)</option><option value="4~6문장" selected>보통 (4~6문장)</option><option value="두세 문단">길게 (두세 문단)</option></select>
       </div>
     </div>
-    <div class="row" style="margin-top:16px">
+    <div class="row" style="margin-top:12px">
       <button id="startBtn">회의 시작 ▶</button>
-      <button id="stopBtn" class="ghost" disabled>멈추기 ■</button>
+      <button id="stopBtn" class="ghost" disabled style="flex:0 0 auto">멈추기 ■</button>
     </div>
     <div class="status" id="status"></div>
   </div>
 
-  <div class="card">
-    <h2>3. 회의록</h2>
-    <div id="log"><div class="empty">아직 회의가 시작되지 않았어요.</div></div>
-    <label for="myInput" style="margin-top:16px">✋ 나도 한마디 (AI들이 회의하는 중에 끼어들 때)</label>
-    <div class="row">
-      <input id="myInput" placeholder="예) 반대 의견도 들어보고 싶어요">
-      <button id="sayBtn" style="flex:0 0 auto">말하기</button>
+  <div class="chat-card">
+    <div class="chat-head">
+      <h2>💬 회의 대화방</h2>
+      <div class="row" style="flex:0 0 auto; gap:6px">
+        <button id="summaryBtn" class="ghost" style="padding:6px 10px; font-size:12px">📝 정리</button>
+        <button id="saveBtn" class="ghost" style="padding:6px 10px; font-size:12px">💾 저장</button>
+      </div>
     </div>
-    <div class="row" style="margin-top:12px">
-      <button id="summaryBtn" class="ghost">지금까지 내용 정리하기</button>
-      <button id="saveBtn" class="ghost">회의록 저장 (.txt)</button>
+    <div id="log"><div class="empty">주제를 적고 ‘회의 시작 ▶’을 누르면<br>AI들이 여기서 차례대로 대화를 시작해요.</div></div>
+    <div class="chat-composer">
+      <div class="row">
+        <input id="myInput" placeholder="✋ 나도 한마디 끼어들기…">
+        <button id="sayBtn" style="flex:0 0 auto; padding:9px 14px">전송</button>
+      </div>
     </div>
   </div>
 
@@ -295,23 +359,54 @@ function participants(){
   })).filter(p => p.key);
 }
 
+function renderRoster(){
+  const box = $("roster");
+  box.innerHTML = "";
+  for (const ai of AIS) {
+    const hasKey = !!$("key-"+ai.id).value.trim();
+    const chip = document.createElement("div");
+    chip.className = "r-chip" + (hasKey ? " on" : "");
+    chip.innerHTML = `<span class="r-dot"></span>${ai.name}`;
+    box.appendChild(chip);
+  }
+}
+function setSettingsOpen(open){
+  $("settingsPanel").hidden = !open;
+  $("toggleCfgBtn").classList.toggle("open", open);
+  $("toggleCfgBtn").textContent = open ? "✕ 설정 닫기" : "⚙️ 키·지침 설정";
+}
+$("toggleCfgBtn").addEventListener("click", () => setSettingsOpen($("settingsPanel").hidden));
+for (const ai of AIS) $("key-"+ai.id).addEventListener("input", renderRoster);
+renderRoster();
+setSettingsOpen(!AIS.some(ai => $("key-"+ai.id).value.trim()));
+
+function formatMd(raw){
+  const esc = String(raw || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+  const bold = esc.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+  return bold.split(/\n{2,}/).map(p => `<p>${p.replace(/\n/g,"<br>")}</p>`).join("");
+}
+
 function clearEmpty(){ const e = $("log").querySelector(".empty"); if (e) e.remove(); }
 function addBubble(speaker, cls, text, opts={}){
   clearEmpty();
   const row = document.createElement("div");
-  row.className = "msg";
+  row.className = "msg" + (cls === "me" ? " me" : cls === "sum" ? " sum" : "");
   const dot = document.createElement("span");
   dot.className = "dot c-"+cls;
   dot.textContent = opts.initial || speaker[0];
+  const col = document.createElement("div");
+  col.className = "msg-col";
   const bubble = document.createElement("div");
   bubble.className = "bubble b-"+cls;
   const who = document.createElement("div"); who.className = "who"; who.textContent = speaker;
-  const body = document.createElement("div"); body.textContent = text;
-  if (opts.typing) body.className = "typing";
-  bubble.append(who, body);
-  row.append(dot, bubble);
+  const body = document.createElement("div");
+  if (opts.typing) { body.className = "typing"; body.textContent = text; }
+  else { body.innerHTML = formatMd(text); }
+  bubble.append(body);
+  col.append(who, bubble);
+  row.append(dot, col);
   $("log").appendChild(row);
-  row.scrollIntoView({behavior:"smooth", block:"end"});
+  $("log").scrollTop = $("log").scrollHeight;
   return { row, body };
 }
 function addRoundLabel(text){
@@ -328,7 +423,8 @@ async function ask(p, cls, label, initial, system, prompt){
   const ui = addBubble(label, cls, "생각하는 중…", {typing:true, initial});
   try {
     const text = await abortable(CALLERS[p.id](p.key, p.model, system, prompt), controller.signal);
-    ui.body.className = ""; ui.body.textContent = text || "(빈 답변)";
+    ui.body.className = ""; ui.body.innerHTML = formatMd(text || "(빈 답변)");
+    $("log").scrollTop = $("log").scrollHeight;
     return text;
   } catch (e) {
     if (e.name === "AbortError") { ui.row.remove(); throw e; }
