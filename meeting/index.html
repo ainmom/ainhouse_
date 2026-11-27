@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 회의실</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#FFF6EE; --white:#FFFFFF; --brown:#4A3B35; --brown-soft:#7A6A62;
+    --line:#F0E2D6; --coral:#FFB4A2; --coral-dark:#F98E77;
+    --claude:#F4D3C4; --claude-ink:#B8532F;
+    --gpt:#CDEBD6; --gpt-ink:#2E7D4F;
+    --gemini:#D6E4F7; --gemini-ink:#3466A8;
+    --me:#FFE9A8; --me-ink:#8A6A00;
+    --sum:#EFE4F5; --sum-ink:#7A4B8F;
+    --err:#FFE1E1; --err-ink:#B3261E;
+    --shadow:0 8px 24px rgba(74,59,53,0.08);
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --cream:#1F1A17; --white:#2A2420; --brown:#F3E9E2; --brown-soft:#C2B3A9;
+      --line:#3D342E; --coral:#C9705B; --coral-dark:#E08A74;
+      --claude:#4A2E23; --claude-ink:#F2B49B;
+      --gpt:#23402E; --gpt-ink:#9AD9AF;
+      --gemini:#24344A; --gemini-ink:#A8C6F0;
+      --me:#4A3F1A; --me-ink:#F2D77A;
+      --sum:#3A2C42; --sum-ink:#D9B8E8;
+      --err:#4A2222; --err-ink:#FFB4AB;
+      --shadow:0 8px 24px rgba(0,0,0,0.3);
+    }
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:var(--cream);color:var(--brown);font-family:'Noto Sans KR',sans-serif;line-height:1.6;padding:24px 16px 80px}
+  .wrap{max-width:760px;margin:0 auto}
+  h1{font-family:'Jua',sans-serif;font-weight:400;font-size:34px;margin:0 0 4px;text-align:center}
+  .sub{text-align:center;color:var(--brown-soft);margin:0 0 24px}
+  .card{background:var(--white);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:20px;margin-bottom:16px}
+  .card h2{font-family:'Jua',sans-serif;font-weight:400;font-size:22px;margin:0 0 12px}
+  label{display:block;font-weight:700;font-size:14px;margin:10px 0 4px}
+  input,textarea,select{width:100%;font:inherit;color:var(--brown);background:var(--cream);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+  textarea{resize:vertical;min-height:70px}
+  .hint{font-size:13px;color:var(--brown-soft);margin:4px 0 0}
+  .ai{border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-top:12px}
+  .ai-head{display:flex;align-items:center;gap:8px;font-weight:700}
+  .dot{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700;flex:none}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  @media (max-width:560px){.grid2{grid-template-columns:1fr}}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .row > *{flex:1 1 auto}
+  button{font:inherit;font-weight:700;border:0;border-radius:14px;padding:12px 18px;cursor:pointer;background:var(--coral);color:#3A231C}
+  button:hover{background:var(--coral-dark)}
+  button.ghost{background:transparent;border:1px solid var(--line);color:var(--brown)}
+  button:disabled{opacity:.5;cursor:not-allowed}
+  details summary{cursor:pointer;color:var(--brown-soft);font-size:14px;margin-top:8px}
+  .check{display:flex;align-items:center;gap:8px;font-weight:400;font-size:14px;margin-top:12px}
+  .check input{width:auto}
+  #log{display:flex;flex-direction:column;gap:12px}
+  .msg{display:flex;gap:10px;align-items:flex-start}
+  .bubble{border-radius:16px;padding:10px 14px;white-space:pre-wrap;word-break:break-word;flex:1;min-width:0}
+  .who{font-weight:700;font-size:13px;margin-bottom:2px}
+  .round{text-align:center;font-family:'Jua',sans-serif;color:var(--brown-soft);margin:8px 0 0}
+  .typing{color:var(--brown-soft);font-style:italic}
+  .empty{color:var(--brown-soft);text-align:center;padding:20px 0}
+  .c-claude{background:var(--claude);color:var(--claude-ink)} .b-claude{background:var(--claude)}
+  .c-gpt{background:var(--gpt);color:var(--gpt-ink)} .b-gpt{background:var(--gpt)}
+  .c-gemini{background:var(--gemini);color:var(--gemini-ink)} .b-gemini{background:var(--gemini)}
+  .c-me{background:var(--me);color:var(--me-ink)} .b-me{background:var(--me)}
+  .c-sum{background:var(--sum);color:var(--sum-ink)} .b-sum{background:var(--sum)}
+  .b-err{background:var(--err);color:var(--err-ink)} .c-err{background:var(--err);color:var(--err-ink)}
+  .status{font-size:14px;color:var(--brown-soft);min-height:1.6em;margin-top:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>🪑 AI 회의실</h1>
+  <p class="sub">Claude · ChatGPT · Gemini가 한 방에 모여 의견을 나눕니다</p>
+
+  <div class="card">
+    <h2>1. 참석자 정하기</h2>
+    <p class="hint">API 키를 넣은 AI만 회의에 참석합니다. 키는 이 브라우저에서 각 AI 회사로만 전송됩니다.</p>
+    <div id="aiList"></div>
+    <label class="check"><input type="checkbox" id="remember"> 이 컴퓨터 브라우저에 키 기억하기 (공용 컴퓨터에서는 끄세요)</label>
+  </div>
+
+  <div class="card">
+    <h2>2. 회의 주제</h2>
+    <label for="topic">무엇에 대해 이야기할까요?</label>
+    <textarea id="topic" placeholder="예) 초등학생 아이 용돈, 얼마를 어떻게 주는 게 좋을까?"></textarea>
+    <div class="grid2">
+      <div>
+        <label for="rounds">몇 바퀴 돌까요?</label>
+        <select id="rounds"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option></select>
+      </div>
+      <div>
+        <label for="length">한 번 발언 길이</label>
+        <select id="length"><option value="2~3문장">짧게 (2~3문장)</option><option value="4~6문장" selected>보통 (4~6문장)</option><option value="두세 문단">길게 (두세 문단)</option></select>
+      </div>
+    </div>
+    <div class="row" style="margin-top:16px">
+      <button id="startBtn">회의 시작 ▶</button>
+      <button id="stopBtn" class="ghost" disabled>멈추기 ■</button>
+    </div>
+    <div class="status" id="status"></div>
+  </div>
+
+  <div class="card">
+    <h2>3. 회의록</h2>
+    <div id="log"><div class="empty">아직 회의가 시작되지 않았어요.</div></div>
+    <label for="myInput" style="margin-top:16px">✋ 나도 한마디 (AI들이 회의하는 중에 끼어들 때)</label>
+    <div class="row">
+      <input id="myInput" placeholder="예) 반대 의견도 들어보고 싶어요">
+      <button id="sayBtn" style="flex:0 0 auto">말하기</button>
+    </div>
+    <div class="row" style="margin-top:12px">
+      <button id="summaryBtn" class="ghost">지금까지 내용 정리하기</button>
+      <button id="saveBtn" class="ghost">회의록 저장 (.txt)</button>
+    </div>
+  </div>
+
+  <div class="card" id="decideCard" hidden>
+    <h2>4. 내 차례: 디벨롭 또는 결정</h2>
+    <p class="hint">AI들이 정리한 선택지와 질문을 보고 방향을 알려주세요.</p>
+    <label for="direction">내 생각 / 방향 / 결정</label>
+    <textarea id="direction" placeholder="예) B안이 좋아요. 다만 예산은 월 3만원 이내로 맞춰서 더 구체적으로 다듬어줘"></textarea>
+    <div class="row" style="margin-top:12px">
+      <button id="developBtn">이 방향으로 더 회의해줘 🔁</button>
+      <button id="decideBtn" class="ghost">이걸로 결정! ✅</button>
+    </div>
+    <p class="hint">🔁 = AI들이 내 방향을 바탕으로 다시 회의하고 새로 정리 · ✅ = 결정 내용으로 실행 계획을 만들어 줌</p>
+  </div>
+</div>
+
+<script>
+const AIS = [
+  { id:"claude", name:"Claude", initial:"C", keyUrl:"console.anthropic.com",
+    model:"claude-opus-5-5", role:"신중한 분석가. 장단점과 위험 요소를 꼼꼼히 따진다." },
+  { id:"gpt", name:"ChatGPT", initial:"G", keyUrl:"platform.openai.com",
+    model:"gpt-6.2-sol", role:"아이디어 뱅크. 새롭고 창의적인 방안을 적극적으로 제안한다." },
+  { id:"gemini", name:"Gemini", initial:"✦", keyUrl:"aistudio.google.com (무료 사용량 있음)",
+    model:"gemini-3.8-flash", role:"현실 검토자. 비용·시간·실천 가능성을 기준으로 의견을 다듬는다." },
+];
+
+const store = {
+  get(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } },
+  set(k,v){ try{ localStorage.setItem(k,v); }catch(e){} },
+  del(k){ try{ localStorage.removeItem(k); }catch(e){} },
+};
+
+const $ = (id) => document.getElementById(id);
+const aiList = $("aiList");
+
+for (const ai of AIS) {
+  const box = document.createElement("div");
+  box.className = "ai";
+  box.innerHTML = `
+    <div class="ai-head"><span class="dot c-${ai.id}">${ai.initial}</span>${ai.name}</div>
+    <label for="key-${ai.id}">API 키</label>
+    <input id="key-${ai.id}" type="password" autocomplete="off" placeholder="비워두면 이번 회의에 불참">
+    <p class="hint">발급: ${ai.keyUrl}</p>
+    <label for="role-${ai.id}">역할</label>
+    <input id="role-${ai.id}" value="${ai.role}">
+    <details><summary>고급: 모델 이름 바꾸기</summary>
+      <input id="model-${ai.id}" value="${ai.model}" style="margin-top:6px">
+    </details>`;
+  aiList.appendChild(box);
+}
+
+// 저장된 키 불러오기
+if (store.get("aimeet.remember") === "1") {
+  $("remember").checked = true;
+  for (const ai of AIS) $("key-"+ai.id).value = store.get("aimeet.key."+ai.id) || "";
+}
+function saveKeys(){
+  if ($("remember").checked) {
+    store.set("aimeet.remember","1");
+    for (const ai of AIS) store.set("aimeet.key."+ai.id, $("key-"+ai.id).value.trim());
+  } else {
+    store.del("aimeet.remember");
+    for (const ai of AIS) store.del("aimeet.key."+ai.id);
+  }
+}
+$("remember").addEventListener("change", saveKeys);
+
+// ---------- 각 AI 호출 ----------
+async function callClaude(key, model, system, prompt){
+  const res = await fetch("https://api.anthropic.com/v1/messages", {
+    method:"POST",
+    headers:{
+      "content-type":"application/json",
+      "x-api-key":key,
+      "anthropic-version":"2026-10-21",
+      "anthropic-beta":"server-side-fallback-2026-07-01",
+      "anthropic-dangerous-direct-browser-access":"true",
+    },
+    body: JSON.stringify({
+      model, max_tokens:16000, system,
+      output_config:{ effort:"low" },
+      fallbacks:"default",
+      messages:[{ role:"user", content:prompt }],
+    }),
+  });
+  const data = await res.json();
+  if (!res.ok) throw new Error(data?.error?.message || ("HTTP "+res.status));
+  if (data.stop_reason === "refusal") throw new Error("Claude가 이 요청에는 답하지 않았어요.");
+  return (data.content||[]).filter(b => b.type === "text").map(b => b.text).join("\n").trim();
+}
+
+async function callGPT(key, model, system, prompt){
+  const res = await fetch("https://api.openai.com/v1/chat/completions", {
+    method:"POST",
+    headers:{ "content-type":"application/json", "authorization":"Bearer "+key },
+    body: JSON.stringify({ model, messages:[ {role:"system",content:system}, {role:"user",content:prompt} ] }),
+  });
+  const data = await res.json();
+  if (!res.ok) throw new Error(data?.error?.message || ("HTTP "+res.status));
+  return (data.choices?.[0]?.message?.content || "").trim();
+}
+
+async function callGemini(key, model, system, prompt){
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
+  const res = await fetch(url, {
+    method:"POST",
+    headers:{ "content-type":"application/json", "x-goog-api-key":key },
+    body: JSON.stringify({
+      systemInstruction:{ parts:[{text:system}] },
+      contents:[{ role:"user", parts:[{text:prompt}] }],
+      // Gemini 3 계열은 thinkingLevel 문자열을 씁니다(예전 thinkingBudget은 400 오류).
+      // 짧은 대화용이므로 기본값(medium)보다 가볍게 low로 둡니다.
+      generationConfig:{ thinkingConfig:{ thinkingLevel:"LOW" } },
+    }),
+  });
+  const data = await res.json();
+  if (!res.ok) throw new Error(data?.error?.message || ("HTTP "+res.status));
+  return (data.candidates?.[0]?.content?.parts || []).map(p => p.text || "").join("").trim();
+}
+
+const CALLERS = { claude:callClaude, gpt:callGPT, gemini:callGemini };
+
+// 멈추기 버튼: 응답을 기다리지 않고 바로 끝냄
+function abortable(promise, signal){
+  return new Promise((resolve, reject) => {
+    const onAbort = () => { const e = new Error("멈춤"); e.name = "AbortError"; reject(e); };
+    if (signal.aborted) return onAbort();
+    signal.addEventListener("abort", onAbort, { once:true });
+    promise.then(resolve, reject).finally(() => signal.removeEventListener("abort", onAbort));
+  });
+}
+
+// 알아보기 쉬운 오류 문구로 바꾸기
+function friendlyError(msg){
+  const m = String(msg || "");
+  if (/cloned|Failed to fetch|Load failed|NetworkError|CSP|Content Security/i.test(m))
+    return "AI에 연결하지 못했어요. 앱 안의 파일 미리보기에서는 인터넷 연결이 막혀요. 인터넷 주소(https://…)로 Safari나 Chrome에서 열어주세요.";
+  if (/incorrect api key|invalid.*key|api key not valid|authentication|x-api-key/i.test(m))
+    return "API 키가 올바르지 않아요. 키를 다시 복사해서 넣어주세요. (" + m + ")";
+  if (/quota|billing|insufficient|credit/i.test(m))
+    return "사용량(크레딧)이 부족해요. 해당 AI 사이트에서 결제/크레딧을 확인해 주세요. (" + m + ")";
+  return m;
+}
+
+// ---------- 회의 진행 ----------
+let transcript = [];   // {speaker, text}
+let controller = null;
+let running = false;
+let currentTopic = "";
+
+function participants(){
+  return AIS.map(ai => ({
+    ...ai,
+    key: $("key-"+ai.id).value.trim(),
+    role: $("role-"+ai.id).value.trim() || ai.role,
+    model: $("model-"+ai.id).value.trim() || ai.model,
+  })).filter(p => p.key);
+}
+
+function clearEmpty(){ const e = $("log").querySelector(".empty"); if (e) e.remove(); }
+function addBubble(speaker, cls, text, opts={}){
+  clearEmpty();
+  const row = document.createElement("div");
+  row.className = "msg";
+  const dot = document.createElement("span");
+  dot.className = "dot c-"+cls;
+  dot.textContent = opts.initial || speaker[0];
+  const bubble = document.createElement("div");
+  bubble.className = "bubble b-"+cls;
+  const who = document.createElement("div"); who.className = "who"; who.textContent = speaker;
+  const body = document.createElement("div"); body.textContent = text;
+  if (opts.typing) body.className = "typing";
+  bubble.append(who, body);
+  row.append(dot, bubble);
+  $("log").appendChild(row);
+  row.scrollIntoView({behavior:"smooth", block:"end"});
+  return { row, body };
+}
+function addRoundLabel(text){
+  clearEmpty();
+  const d = document.createElement("div"); d.className = "round"; d.textContent = text;
+  $("log").appendChild(d);
+}
+function transcriptText(){
+  return transcript.map(t => `[${t.speaker}] ${t.text}`).join("\n\n");
+}
+
+// AI 한 명에게 묻고 말풍선으로 보여줌. 실패하면 null
+async function ask(p, cls, label, initial, system, prompt){
+  const ui = addBubble(label, cls, "생각하는 중…", {typing:true, initial});
+  try {
+    const text = await abortable(CALLERS[p.id](p.key, p.model, system, prompt), controller.signal);
+    ui.body.className = ""; ui.body.textContent = text || "(빈 답변)";
+    return text;
+  } catch (e) {
+    if (e.name === "AbortError") { ui.row.remove(); throw e; }
+    ui.row.querySelector(".bubble").className = "bubble b-err";
+    ui.body.className = "";
+    ui.body.textContent = "⚠️ " + friendlyError(e.message);
+    return null;
+  }
+}
+
+function setRunning(on){
+  running = on;
+  for (const id of ["startBtn","summaryBtn","developBtn","decideBtn"]) $(id).disabled = on;
+  $("stopBtn").disabled = !on;
+}
+
+// 공통 실행 틀: 준비 확인 → 작업 → 상태 표시
+async function guarded(work, doneMsg){
+  const people = participants();
+  if (!people.length) { $("status").textContent = "API 키를 최소 1개 넣어주세요. (2개 이상이면 진짜 회의가 됩니다)"; return; }
+  saveKeys();
+  controller = new AbortController();
+  setRunning(true);
+  try {
+    await work(people);
+    $("status").textContent = doneMsg;
+  } catch (e) {
+    $("status").textContent = e.name === "AbortError" ? "회의를 멈췄어요." : e.message;
+  } finally {
+    setRunning(false);
+  }
+}
+
+// 여러 바퀴 토론. focus = 이번 회의에서 특히 집중할 점(사용자 방향 등)
+async function discuss(people, focus){
+  const rounds = +$("rounds").value;
+  const length = $("length").value;
+  const names = people.map(p => p.name).join(", ");
+  for (let r = 1; r <= rounds; r++) {
+    addRoundLabel(`— ${r}번째 바퀴 —`);
+    let spoke = 0;
+    for (const p of people) {
+      $("status").textContent = `${r}/${rounds}바퀴 · ${p.name} 발언 중…`;
+      const system =
+        `당신은 여러 AI가 함께하는 회의에 참석한 "${p.name}"입니다. 참석자: ${names}. 회의의 주인이자 최종 결정권자는 사람인 "사용자"입니다.\n` +
+        `당신의 역할: ${p.role}\n` +
+        `규칙:\n- 한국어로, ${length} 정도로 말하세요.\n` +
+        `- 다른 참석자의 의견을 이름으로 언급하며 동의하거나 반박하세요. 무조건 맞장구치지 말고 역할에 맞는 관점을 분명히 하세요.\n` +
+        `- 결정은 사용자가 합니다. AI끼리 억지로 하나로 합의하기보다, 사용자가 고를 수 있도록 좋은 선택지를 구체적으로 만드는 데 집중하세요.\n` +
+        (focus ? `- 이번 회의의 초점: ${focus}\n` : "") +
+        `- 이름표("[${p.name}]")는 붙이지 말고 발언 내용만 쓰세요.`;
+      const prompt =
+        `회의 주제: ${currentTopic}\n\n지금까지의 회의록:\n${transcriptText()}\n\n` +
+        `이제 ${p.name}님 차례입니다. (${r}/${rounds}번째 바퀴)`;
+      const text = await ask(p, p.id, p.name, p.initial, system, prompt);
+      if (text) { transcript.push({ speaker:p.name, text }); spoke++; }
+    }
+    if (spoke === 0) throw new Error("아무 AI도 답하지 못해서 회의를 멈췄어요. 빨간 오류 문구를 확인해 주세요.");
+  }
+}
+
+// 사용자가 판단할 수 있게 선택지 + 질문으로 정리
+async function summarize(people){
+  const chair = people[0];
+  if (!transcript.some(t => AIS.some(a => a.name === t.speaker))) return;
+  $("status").textContent = `${chair.name}이(가) 회의 내용을 정리하는 중…`;
+  addRoundLabel("— 회의 정리 —");
+  const text = await ask(chair, "sum", `회의 정리 (${chair.name})`, "📝",
+    "당신은 공정한 회의 서기입니다. 한국어로, 특정 참석자 편을 들지 말고 간결하게 정리하세요. 결정은 사용자가 합니다.",
+    `다음 회의록을 사용자가 결정하기 쉽게 정리해 주세요. 형식:\n` +
+    `1) 지금까지의 결론 (2~3줄)\n2) 참석자별 핵심 의견 (한 줄씩)\n` +
+    `3) 선택지 A/B(/C): 각각 한 줄 설명 + 장점 + 단점\n` +
+    `4) 사용자에게 묻고 싶은 질문 2~3개 (이 답에 따라 방향이 달라지는 것)\n\n회의록:\n${transcriptText()}`);
+  if (text) transcript.push({ speaker:"회의 정리", text });
+  $("decideCard").hidden = false;
+}
+
+// ① 새 회의 시작
+$("startBtn").addEventListener("click", () => {
+  const topic = $("topic").value.trim();
+  if (!topic) { $("status").textContent = "회의 주제를 먼저 적어주세요."; return; }
+  guarded(async (people) => {
+    currentTopic = topic;
+    transcript = [{ speaker:"안내", text:`회의 주제: ${topic}` }];
+    $("log").innerHTML = "";
+    $("decideCard").hidden = true;
+    addRoundLabel(`📌 주제: ${topic}`);
+    await discuss(people, "");
+    await summarize(people);
+    $("decideCard").scrollIntoView({behavior:"smooth"});
+  }, "AI들의 회의가 끝났어요. 아래 ‘내 차례’에서 방향을 주거나 결정해 주세요.");
+});
+
+// ② 내 방향으로 더 발전시키기
+$("developBtn").addEventListener("click", () => {
+  const v = $("direction").value.trim();
+  if (!v) { $("status").textContent = "어떤 방향으로 발전시킬지 적어주세요."; return; }
+  guarded(async (people) => {
+    transcript.push({ speaker:"사용자(방향 제시)", text:v });
+    addBubble("나 · 방향 제시", "me", v, {initial:"나"});
+    $("direction").value = "";
+    addRoundLabel("🔁 사용자 방향으로 다시 회의");
+    await discuss(people, `사용자가 방향을 제시했습니다: "${v}". 이 방향을 최우선으로 받아들여 더 구체적이고 실천 가능하게 발전시키세요. 사용자의 질문이 있었다면 답하세요.`);
+    await summarize(people);
+  }, "다시 정리됐어요. 더 다듬거나 결정해 주세요.");
+});
+
+// ③ 결정 → 실행 계획
+$("decideBtn").addEventListener("click", () => {
+  const v = $("direction").value.trim();
+  if (!v) { $("status").textContent = "무엇으로 결정했는지 적어주세요. 예) A안으로 할게요"; return; }
+  guarded(async (people) => {
+    transcript.push({ speaker:"사용자(최종 결정)", text:v });
+    addBubble("나 · 최종 결정", "me", v, {initial:"나"});
+    $("direction").value = "";
+    const chair = people[0];
+    addRoundLabel("✅ 결정 → 실행 계획");
+    $("status").textContent = `${chair.name}이(가) 실행 계획을 만드는 중…`;
+    const text = await ask(chair, "sum", `실행 계획 (${chair.name})`, "✅",
+      "당신은 회의 서기입니다. 사용자의 결정을 존중하고, 다시 토론하지 말고 실행 계획만 한국어로 간결하게 쓰세요.",
+      `회의 주제: ${currentTopic}\n사용자의 최종 결정: ${v}\n\n` +
+      `아래 회의록을 참고해 다음 형식으로 써 주세요:\n1) 결정 사항 (한 줄)\n2) 실행 단계 (체크리스트, 순서대로)\n` +
+      `3) 주의할 점 (회의에서 나온 위험 요소)\n4) 오늘 바로 할 수 있는 첫 걸음\n\n회의록:\n${transcriptText()}`);
+    if (text) transcript.push({ speaker:"실행 계획", text });
+  }, "결정과 실행 계획이 회의록에 정리됐어요. ‘회의록 저장’으로 보관하세요.");
+});
+
+$("stopBtn").addEventListener("click", () => controller && controller.abort());
+$("sayBtn").addEventListener("click", () => {
+  const v = $("myInput").value.trim(); if (!v) return;
+  if (!currentTopic) { $("status").textContent = "먼저 주제를 적고 ‘회의 시작’을 눌러주세요."; return; }
+  transcript.push({ speaker:"사용자", text:v });
+  addBubble("나", "me", v, {initial:"나"});
+  $("myInput").value = "";
+  if (!running) $("status").textContent = "회의록에 추가됐어요. 아래 ‘내 차례’ 버튼으로 이어갈 수 있어요.";
+});
+$("myInput").addEventListener("keydown", e => { if (e.key === "Enter" && !e.isComposing) $("sayBtn").click(); });
+$("summaryBtn").addEventListener("click", () => {
+  if (!currentTopic) { $("status").textContent = "정리할 회의가 아직 없어요."; return; }
+  guarded(summarize, "정리됐어요.");
+});
+$("saveBtn").addEventListener("click", () => {
+  if (!transcript.length) { $("status").textContent = "저장할 회의록이 아직 없어요."; return; }
+  const blob = new Blob([transcriptText()], {type:"text/plain;charset=utf-8"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `AI회의록_${new Date().toISOString().slice(0,10)}.txt`;
+  a.click();
+  URL.revokeObjectURL(a.href);
+});
+</script>
+</body>
+</html>
