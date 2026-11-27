@@ -86,6 +86,13 @@
   </div>
 
   <div class="card">
+    <h2>1-1. 공통 기본 지침 (선택 · 자동 저장)</h2>
+    <p class="hint">여기에 내 상황이나 답변 기준을 적어두면, 이 브라우저에 저장되어 매 회의마다 모든 AI가 읽고 시작합니다.</p>
+    <label for="baseGuide">내 배경 · 소통 기준</label>
+    <textarea id="baseGuide" placeholder="예) 아인하우스(육아·생활용품 공구) 운영 중. 무조건 동의·칭찬 금지, 단점과 현실적 대안을 직설적으로 짚어줄 것."></textarea>
+  </div>
+
+  <div class="card">
     <h2>2. 회의 주제</h2>
     <label for="topic">무엇에 대해 이야기할까요?</label>
     <textarea id="topic" placeholder="예) 초등학생 아이 용돈, 얼마를 어떻게 주는 게 좋을까?"></textarea>
@@ -183,6 +190,18 @@ function saveKeys(){
   }
 }
 $("remember").addEventListener("change", saveKeys);
+
+// 공통 기본 지침 불러오기 & 자동 저장
+$("baseGuide").value = store.get("aimeet.baseGuide") || "";
+$("baseGuide").addEventListener("input", () => {
+  const v = $("baseGuide").value;
+  if (v.trim()) store.set("aimeet.baseGuide", v);
+  else store.del("aimeet.baseGuide");
+});
+function getGuideBlock(){
+  const g = $("baseGuide").value.trim();
+  return g ? `\n[사용자의 공통 기본 지침 — 반드시 참고하고 반영할 것]\n${g}\n` : "";
+}
 
 // ---------- 각 AI 호출 ----------
 async function callClaude(key, model, system, prompt){
@@ -356,6 +375,7 @@ async function discuss(people, focus){
       const system =
         `당신은 여러 AI가 함께하는 회의에 참석한 "${p.name}"입니다. 참석자: ${names}. 회의의 주인이자 최종 결정권자는 사람인 "사용자"입니다.\n` +
         `당신의 역할: ${p.role}\n` +
+        getGuideBlock() +
         `규칙:\n- 한국어로, ${length} 정도로 말하세요.\n` +
         `- 다른 참석자의 의견을 이름으로 언급하며 동의하거나 반박하세요. 무조건 맞장구치지 말고 역할에 맞는 관점을 분명히 하세요.\n` +
         `- 결정은 사용자가 합니다. AI끼리 억지로 하나로 합의하기보다, 사용자가 고를 수 있도록 좋은 선택지를 구체적으로 만드는 데 집중하세요.\n` +
@@ -378,7 +398,7 @@ async function summarize(people){
   $("status").textContent = `${chair.name}이(가) 회의 내용을 정리하는 중…`;
   addRoundLabel("— 회의 정리 —");
   const text = await ask(chair, "sum", `회의 정리 (${chair.name})`, "📝",
-    "당신은 공정한 회의 서기입니다. 한국어로, 특정 참석자 편을 들지 말고 간결하게 정리하세요. 결정은 사용자가 합니다.",
+    "당신은 공정한 회의 서기입니다. 한국어로, 특정 참석자 편을 들지 말고 간결하게 정리하세요. 결정은 사용자가 합니다." + getGuideBlock(),
     `다음 회의록을 사용자가 결정하기 쉽게 정리해 주세요. 형식:\n` +
     `1) 지금까지의 결론 (2~3줄)\n2) 참석자별 핵심 의견 (한 줄씩)\n` +
     `3) 선택지 A/B(/C): 각각 한 줄 설명 + 장점 + 단점\n` +
@@ -429,7 +449,7 @@ $("decideBtn").addEventListener("click", () => {
     addRoundLabel("✅ 결정 → 실행 계획");
     $("status").textContent = `${chair.name}이(가) 실행 계획을 만드는 중…`;
     const text = await ask(chair, "sum", `실행 계획 (${chair.name})`, "✅",
-      "당신은 회의 서기입니다. 사용자의 결정을 존중하고, 다시 토론하지 말고 실행 계획만 한국어로 간결하게 쓰세요.",
+      "당신은 회의 서기입니다. 사용자의 결정을 존중하고, 다시 토론하지 말고 실행 계획만 한국어로 간결하게 쓰세요." + getGuideBlock(),
       `회의 주제: ${currentTopic}\n사용자의 최종 결정: ${v}\n\n` +
       `아래 회의록을 참고해 다음 형식으로 써 주세요:\n1) 결정 사항 (한 줄)\n2) 실행 단계 (체크리스트, 순서대로)\n` +
       `3) 주의할 점 (회의에서 나온 위험 요소)\n4) 오늘 바로 할 수 있는 첫 걸음\n\n회의록:\n${transcriptText()}`);
