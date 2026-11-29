@@ -404,6 +404,7 @@
       flex: 1;
     }
     .msg-meta { font-size: 11px; font-weight: 800; color: var(--brown); margin-bottom: 3px; }
+    .msg-note { margin-top: 6px; font-size: 11px; color: var(--muted); }
     .memo-item {
       display: flex;
       align-items: center;
@@ -621,11 +622,12 @@
       <div class="card dept-card" id="det-cmd">
         <div class="detail-head">
           <div class="detail-title">🎯 아띠</div>
-          <span class="badge">총괄 · 대기 3건</span>
+          <span class="badge">총괄 · 미결정 5건</span>
         </div>
         <ul class="detail-list">
           <li>지금 <strong>5개 파트 · 정기 스케줄 5건</strong>을 한꺼번에 조율하고 있어요.</li>
-          <li><strong>가장 급한 대기</strong>: ① 러브먼데이 하트 시안 확정 ② 남편일자리 전화 문의 여부 ③ 푸꾸옥여행 사전 입국신고 시점.</li>
+          <li><strong>미결정·미완료 5건</strong>: ① 러브먼데이 시안 확정 ② 푸꾸옥여행 둘째 날 오전 일정·입국신고·여권·보험 ③ 남편일자리 관심 자리와 전화 승인 ④ 리뷰 사진 여부 ⑤ 아인하우스 공구 구성·일정.</li>
+          <li>목록 전체는 <strong>💬 회의실 › ✅ 결재대기</strong>에 정리해 뒀어요.</li>
           <li>채팅에서 바로 지시하시면 해당 파트가 그 자리에서 움직여요.</li>
         </ul>
       </div>
@@ -918,19 +920,42 @@
       <div class="card room-box" id="room-cmd">
         <div class="msg-item">
           <div class="msg-ico">🎯</div>
-          <div class="msg-bubble"><div class="msg-meta">아띠 (결재대기)</div>대표님 결정만 주시면 바로 실행할 수 있는 3건이에요:</div>
+          <div class="msg-bubble"><div class="msg-meta">아띠 · 미결정 리마인드</div>대표님이 아직 정하지 않으셨거나 손대지 않으신 것들만 모았어요. 정해 주시면 제가 바로 다음 단계로 넘어갈게요.</div>
         </div>
         <div class="msg-item">
-          <div class="msg-ico">1️⃣</div>
-          <div class="msg-bubble"><div class="msg-meta">러브먼데이 시안</div>버터 옐로우 하트로 확정할까요? 확정되면 첫 편 컷별 대본부터 시작할게요.</div>
+          <div class="msg-ico">🎨</div>
+          <div class="msg-bubble">
+            <div class="msg-meta">러브먼데이 · 시안 미확정</div>버터 옐로우 하트 시안, 이대로 갈지 정해 주세요. 확정되면 첫 편 컷별 대본 바로 씁니다.
+            <div class="msg-note">채팅에서 바로 말씀해 주세요</div>
+          </div>
         </div>
         <div class="msg-item">
-          <div class="msg-ico">2️⃣</div>
-          <div class="msg-bubble"><div class="msg-meta">남편일자리 전화 문의</div>후보 중 근무 시간대 확인이 필요한 곳, 낮에 전화로 물어볼까요? (전화는 대표님 OK 나면 움직여요)</div>
+          <div class="msg-ico">✈️</div>
+          <div class="msg-bubble">
+            <div class="msg-meta">푸꾸옥여행 · 미정 3건</div>둘째 날 오전 일정을 선택 1·2 중에 골라 주세요. 사전 입국신고 알림을 언제로 걸지도 정해 주시고, 여권 유효기간과 여행자보험 가입 여부만 마저 확인하면 준비 끝이에요.
+            <div class="msg-note">채팅에서 바로 말씀해 주세요</div>
+          </div>
         </div>
         <div class="msg-item">
-          <div class="msg-ico">3️⃣</div>
-          <div class="msg-bubble"><div class="msg-meta">푸꾸옥여행 입국신고</div>사전 입국신고는 언제 제출할까요? 출국 며칠 전으로 맞춰 알림 걸어 둘게요.</div>
+          <div class="msg-ico">💼</div>
+          <div class="msg-bubble">
+            <div class="msg-meta">남편일자리 · 미선택</div>단축·파트 후보 중 하나를 골라 주시면 그 자리로 전화 문의를 넣을지 여쭐게요. 전화는 대표님 승인 나야 움직여요.
+            <div class="msg-note">채팅에서 바로 말씀해 주세요</div>
+          </div>
+        </div>
+        <div class="msg-item">
+          <div class="msg-ico">✍️</div>
+          <div class="msg-bubble">
+            <div class="msg-meta">쿠팡·네이버리뷰 · 결정 대기</div>최근 배송분은 사진을 올려서 쓸지, 사진 없이 바로 쓸지 정해 주세요. 정해 주신 대로 쓰고 바로 올려 둘게요.
+            <div class="msg-note">채팅에서 바로 말씀해 주세요</div>
+          </div>
+        </div>
+        <div class="msg-item">
+          <div class="msg-ico">🏠</div>
+          <div class="msg-bubble">
+            <div class="msg-meta">아인하우스 · 확정 대기</div>브랜드 공구 상품 구성 3종과 일정은 회신 오면 최종 승인만 받으면 돼요. 그 전에 빼거나 바꾸실 구성이 있으면 미리 말씀해 주세요.
+            <div class="msg-note">채팅에서 바로 말씀해 주세요</div>
+          </div>
         </div>
       </div>
 
