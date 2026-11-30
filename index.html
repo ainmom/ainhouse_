@@ -517,6 +517,9 @@
     #m-pq-check:checked ~ .mat-chips label[for="m-pq-check"] { background: var(--brown); border-color: var(--brown-dark); color: #fff; }
     #m-pq-check:checked ~ .mat-chips label[for="m-pq-check"]::after { content: " ▴ 접기"; }
     #m-pq-check:checked ~ #box-m-pq-check { display: block; }
+    #m-pq-items:checked ~ .mat-chips label[for="m-pq-items"] { background: var(--brown); border-color: var(--brown-dark); color: #fff; }
+    #m-pq-items:checked ~ .mat-chips label[for="m-pq-items"]::after { content: " ▴ 접기"; }
+    #m-pq-items:checked ~ #box-m-pq-items { display: block; }
     #m-hb-criteria:checked ~ .mat-chips label[for="m-hb-criteria"] { background: var(--brown); border-color: var(--brown-dark); color: #fff; }
     #m-hb-criteria:checked ~ .mat-chips label[for="m-hb-criteria"]::after { content: " ▴ 접기"; }
     #m-hb-criteria:checked ~ #box-m-hb-criteria { display: block; }
@@ -593,7 +596,7 @@
         <div class="hero-tag">👑 아인하우스 비서실 본부</div>
         <h2 class="hero-title">대표님, 아띠와 5개 파트가 대기 중이에요</h2>
         <p class="hero-desc">방이나 파트 배지를 눌러 보세요. 파트별 최근 보고와 지금 기다리는 일을 바로 볼 수 있어요.</p>
-        <p class="hero-desc" style="margin-top: 8px; font-size: 11.5px;">🕡 <b>11/30 18:30 기준</b> 업데이트 · 오늘 오후 진행분까지 반영했어요</p>
+        <p class="hero-desc" style="margin-top: 8px; font-size: 11.5px;">🌙 <b>12/01 02:00 기준</b> 업데이트 · 밤사이 진행분까지 반영했어요</p>
       </div>
 
       <input class="ctrl" type="checkbox" id="motion-on" checked />
@@ -606,7 +609,7 @@
 
       <div class="chip-row">
         <label class="chip" for="motion-on">✨ 움직임</label>
-        <div class="chip">🟢 정기 스케줄 5건</div>
+        <div class="chip">🟢 정기 5건 · 여행 예약 2건</div>
         <div class="chip">🔒 검색 차단 적용</div>
       </div>
 
@@ -626,14 +629,14 @@
       <div class="card dept-card" id="det-cmd">
         <div class="detail-head">
           <div class="detail-title">🎯 아띠</div>
-          <span class="badge">총괄 · 결정 대기 6건</span>
+          <span class="badge">총괄 · 결정 대기 5건</span>
         </div>
         <ul class="detail-list">
-          <li>지금 <strong>5개 파트 · 정기 스케줄 5건</strong>을 한꺼번에 조율하고 있어요.</li>
-          <li><strong>결정·확인 대기 6건</strong>: 결재1 러브먼데이 1편 대본 · 결재2 여행 확인 2건 · 결재3 리뷰 사진 여부 · 결재4 댓글 재개 방식 · 결재5 주방놀이 색상 · 결재6 항공 좌석.</li>
-          <li>오늘 새로 올라온 건 <strong>결재5(색상)</strong>·<strong>결재6(좌석)</strong> 두 건이에요.</li>
+          <li>지금 <strong>5개 파트 · 정기 스케줄 5건</strong>에 여행 예약 2건까지 함께 조율하고 있어요.</li>
+          <li><strong>결정·확인 대기 5건</strong>: 결재1 러브먼데이 1편 대본 · 결재2 여행 남은 준비 · 결재3 리뷰 사진 여부 · 결재4 댓글 재개 방식 · 결재5 주방놀이 색상.</li>
+          <li>밤사이 마무리한 것: <strong>사전 입국신고 알림 등록</strong> · <strong>항공 좌석</strong>은 무료 연석 먼저 + 당일 앞열 변경으로 정리 · <strong>여행 필수 6종 최저가 비교표</strong>.</li>
           <li>목록 전체는 <strong>💬 회의실 › ✅ 결재대기</strong>에 정리해 뒀고, 항목마다 <strong>채팅 답장 예시</strong>를 붙여 뒀어요.</li>
-          <li>채팅에 <strong>결재1</strong>~<strong>결재6</strong>처럼 번호로 답하시면 해당 파트가 그 자리에서 움직여요.</li>
+          <li>채팅에 <strong>결재1</strong>~<strong>결재5</strong>처럼 번호로 답하시면 해당 파트가 그 자리에서 움직여요.</li>
           <li>일자리 공고처럼 <strong>전달만 하는 일</strong>은 결재 목록에 올리지 않아요.</li>
         </ul>
       </div>
@@ -709,12 +712,15 @@
       <div class="card dept-card" id="det-ah">
         <div class="detail-head">
           <div class="detail-title">🏠 아인하우스 파트</div>
-          <span class="badge wait">색상 선택 대기</span>
+          <span class="badge wait">색상 선택 · 릴스 재업로드</span>
         </div>
         <ul class="detail-list">
           <li><strong>샘플 개인결제창 도착</strong>: 완구·주방놀이 브랜드가 <strong>샘플 2종 개인결제창 링크</strong>를 보내왔어요. 결제하면 바로 발송 단계예요.</li>
           <li><strong>색상 선택</strong>: 발송할 색을 <strong>화이트 / 옐로우</strong> 중에서 고르라고 브랜드가 물어왔어요 → <strong>결재5</strong>.</li>
           <li><strong>회신 감시</strong>: 매일 10·14·18시 자동 확인 — 결제·발송 안내가 오면 바로 정리해 보고할게요.</li>
+          <li><strong>헤어핀 릴스 1차 테스트</strong>: 밤 11시 반 넘어 올려 1시간 만에 <strong>평소의 절반도 안 되는 조회</strong>라 보관했어요. 저가 마켓 이름·로고를 앞세우면 ‘광고’로 읽혀서, 예쁨·취향·연말 장면으로 여는 <strong>담백한 후킹 3종</strong>을 준비해 뒀어요.</li>
+          <li><strong>재업로드 타이밍</strong>: 육아맘이 깨어 있는 <strong>오전 10시 · 낮 12시 · 밤 9시</strong> 중에서 고르시면 그 시간에 맞춰 자막만 바꿔 올릴 준비가 돼 있어요.</li>
+          <li><strong>공식 로고 파일</strong>: 브랜드 공식 투명 로고를 따로 받아 뒀어요 — 영상 끝이나 프로필 배지에 깔끔하게 씁니다.</li>
           <li><strong>유아 헤어핀 스토리</strong>: 사진 10장 순서에 맞춘 <strong>담백한 10장 초안</strong>까지 정리했어요(1장 1문장 · 중간에 무자막 쉼표 컷 · 가격·안내는 마지막 장에 몰아서).</li>
           <li><strong>댓글 관리</strong>: 계정 제한으로 멈춰 있어요 — 재개 방식만 정해 주시면 다시 돌립니다 → <strong>결재4</strong>.</li>
         </ul>
@@ -755,6 +761,16 @@
             <li>첫 1~3초 <strong>인지부조화 자막</strong> — 당연한 상식을 뒤집는 한 줄</li>
             </ul>
             <p class="mat-foot">공식: 인지부조화 + 구체적 숫자 + 강한 소재를 한 문장에 묶기</p>
+            <div class="mat-sec">프리미엄 헤어핀 · 재업로드용 담백 후킹 3종</div>
+            <div class="hook"><b>1안 · 취향 수집형 (추천)</b>“딸 핀 사는 게 취미인 엄마가 결국 모으는 브랜드”</div>
+            <div class="hook"><b>2안 · 연말 장면형</b>“크리스마스 사진마다 꺼내 쓰려고 쟁여둔 핀”<span class="cap">자막: 한복·원피스에 꼭 맞는 핀</span></div>
+            <div class="hook"><b>3안 · 궁금증형</b>“한 번 꽂아보면 왜 다들 이것만 찾는지 알게 돼요”</div>
+            <ul>
+            <li><strong>첫 컷</strong>: 저가 마켓 이름·로고를 앞세우면 ‘광고’로 읽혀서 저장이 줄어요 — 예쁨·취향·연말 장면으로 열기.</li>
+            <li><strong>올리는 때</strong>: 오전 10시 · 낮 12시 · 밤 9시 중 육아맘이 깨어 있는 시간.</li>
+            <li><strong>말투</strong>: 브랜드 설명·해외 라인 자랑 같은 문장은 빼고, 담백하게 한 줄씩.</li>
+            </ul>
+            <p class="mat-foot">영상 소스는 그대로 두고 첫 컷 자막만 바꿔 다시 올리면 돼요</p>
           </div>
           <div class="mat-box" id="box-m-ah-hp">
             <h4>✂️ 유아 헤어핀 스토리 10장 초안</h4>
@@ -776,10 +792,11 @@
             <p class="mat-foot">직접 한 번 써보시고 어색한 장만 보여 주시면 그 장만 다시 다듬어 드릴게요</p>
           </div>
           <div class="mat-box" id="box-m-ah-biz">
-            <h4>📦 브랜드 공구 · 댓글 관리 현황</h4>
-            <div class="pill-row"><span class="pill">샘플 결제창 도착</span><span class="pill">색상 선택 대기</span><span class="pill">매일 10·14·18시 감시</span><span class="pill">댓글 재개 방식 선택 대기</span></div>
+            <h4>📦 브랜드 공구 · 릴스 · 댓글 관리 현황</h4>
+            <div class="pill-row"><span class="pill">샘플 결제창 링크 수신</span><span class="pill">색상 선택 대기</span><span class="pill">릴스 재업로드 대기</span><span class="pill">매일 10·14·18시 감시</span><span class="pill">댓글 재개 방식 선택 대기</span></div>
             <ul>
-            <li><strong>공구 1곳</strong>: 샘플 2종 <strong>개인결제창 링크 도착</strong> → 색상(화이트/옐로우)만 정하면 결제·발송 단계.</li>
+            <li><strong>공구 1곳</strong>: 샘플 2종 <strong>개인결제창 링크 수신 완료</strong> → 색상(화이트/옐로우)만 정하면 결제·발송 단계.</li>
+            <li><strong>릴스</strong>: 1차 테스트는 밤 업로드라 반응이 아쉬워 보관 → 골든타임 재업로드용 후킹 3종·공식 투명 로고 준비 완료.</li>
             <li><strong>회신 감시</strong>: 매일 10·14·18시 자동 확인 — 결제·발송 안내가 오면 바로 보고.</li>
             <li><strong>댓글 관리</strong>: 계정 제한으로 중단. 재개 방식 두 가지 — ① 스텝 계정으로 4시간마다 5~6건씩 문구를 바꿔서 ② 본계정으로 직접 달아 보기.</li>
             <li><strong>확인된 것</strong>: 본계정으로는 연달아 달아도 제한이 없다는 관찰 → 스텝 계정만 막히는 차이는 재개 전에 확인이 필요해요.</li>
@@ -792,22 +809,27 @@
       <div class="card dept-card" id="det-pq">
         <div class="detail-head">
           <div class="detail-title">✈️ 가족여행 파트</div>
-          <span class="badge wait">확인 2건 + 좌석 선택</span>
+          <span class="badge wait">준비 3건 진행 중</span>
         </div>
         <ul class="detail-list">
           <li><strong>일정표</strong>: 4인 가족 일정표 <strong>3종</strong>(문서·이미지·엑셀) + <strong>날짜별 5장</strong> 분할까지 완료.</li>
           <li><strong>일정 확정</strong>: 둘째 날 오전은 팀별로 달라 <strong>선택하지 않는 것으로 정리</strong>(선택 1·2는 참고용).</li>
-          <li><strong>항공 좌석 안내 도착</strong>: 맨 앞자리(1열)는 선택 불가 · 가는 편은 2번째 열 한 자리, 오는 편은 뒤쪽 한 자리만 <strong>유료 선택 좌석</strong>으로 열려 있어요 → <strong>결재6</strong>.</li>
-          <li><strong>기내 안내</strong>: 유아 요람 불가 · 웨건 도어투도어 불가, 접이식 웨건은 10kg·접이식·158cm 이하면 <strong>무료 위탁</strong>.</li>
-          <li><strong>남은 일</strong>: 사전 입국신고 알림 시점, 여권 유효기간·4인 여행자보험 확인 → <strong>결재2</strong>.</li>
+          <li><strong>사전 입국신고</strong>: 출발 3일 전 오전으로 <strong>알림 등록 완료</strong> — 그때 공식 링크와 준비 정보를 같이 띄워 드려요.</li>
+          <li><strong>여행 필수 6종 비교</strong>: 여행자보험 · 모바일 데이터 · 공항 패스트트랙 · 테마파크+사파리 입장권 · 야간 공연 · 해상 투어까지 <strong>최저가 비교표 완성</strong>(4인 기준 · 아이 요금 구간 반영).</li>
+          <li><strong>항공 좌석</strong>: 지금은 <strong>무료 가족 연석부터 지정</strong> → 출발 24시간 전 체크인 때 잔여 좌석 확인 → 당일 카운터에 유아 동반으로 <strong>앞열 변경 요청</strong>. 유료 좌석은 결제하지 않아요.</li>
+          <li><strong>기내 안내</strong>: 유아 요람 불가 · 웨건 도어투도어 불가, 접이식 웨건은 무게·크기 조건 맞으면 <strong>무료 위탁</strong>.</li>
+          <li><strong>아이 회복 준비</strong>: 키·몸무게에 맞는 <strong>소아용 재활 워커</strong> 규격과 단기 대여처까지 확인했어요(일반 걸음마보조기는 낮고 가벼워 위험).</li>
+          <li><strong>남은 일</strong>: 여권 만료일 확인 · 여행자보험 마무리 · 입장권·투어 예매 → <strong>결재2</strong>.</li>
         </ul>
 <div class="mat-wrap">
           <input class="ctrl" type="checkbox" id="m-pq-route" />
           <input class="ctrl" type="checkbox" id="m-pq-check" />
+          <input class="ctrl" type="checkbox" id="m-pq-items" />
           <div class="mat-chips">
             <span class="mat-label">📂 바로가기</span>
             <label class="mat-chip" for="m-pq-route">🗓 4박 5일 동선</label>
             <label class="mat-chip" for="m-pq-check">✅ 출국 전 체크 3</label>
+            <label class="mat-chip" for="m-pq-items">🧳 필수 6종 비교</label>
           </div>
           <div class="mat-box" id="box-m-pq-route">
             <h4>🗓 4박 5일 동선 요약</h4>
@@ -826,10 +848,27 @@
           <div class="mat-box" id="box-m-pq-check">
             <h4>✅ 출국 전 체크 3</h4>
             <ul>
-            <li><strong>서류·보험</strong>: 여권 유효기간 6개월 이상(아이들 여권 포함) · 영문 가족관계증명서 1부 · 4인 여행자보험(해외실손 포함).</li>
-            <li><strong>사전 입국신고</strong>: 출국 며칠 전으로 제출 시점 정하기 → 제출 후 확인서를 휴대폰에 저장.</li>
-            <li><strong>항공·장비</strong>: 유료 좌석 선택 여부(맨 앞자리 불가) · 유아 요람 불가 · 접이식 웨건은 10kg·158cm 이하 무료 위탁.</li>
+            <li><strong>서류·보험</strong>: 여권 유효기간 6개월 이상(아이들 여권 포함) · 영문 가족관계증명서 1부 · 4인 여행자보험(해외 상해·질병 의료비 중심).</li>
+            <li><strong>사전 입국신고</strong>: 출발 3일 전 오전 알림 <strong>등록 완료</strong> — 제출 후 확인서(QR)를 휴대폰에 저장.</li>
+            <li><strong>항공·장비</strong>: 무료 연석 먼저 지정 · 당일 앞열 변경 요청 · 유아 요람 불가 · 접이식 웨건은 무게·크기 조건 맞으면 무료 위탁.</li>
             </ul>
+          </div>
+          <div class="mat-box" id="box-m-pq-items">
+            <h4>🧳 여행 필수 6종 · 최저가 비교</h4>
+            <div class="pill-row"><span class="pill">여행자보험</span><span class="pill">모바일 데이터</span><span class="pill">패스트트랙</span><span class="pill">입장권</span><span class="pill">야간 공연</span><span class="pill">해상 투어</span></div>
+            <div class="mat-sec">고른 기준</div>
+            <ul>
+            <li><strong>여행자보험</strong>: 사망·후유장해 한도보다 <strong>해외 상해·질병 의료비</strong>가 두터운 쪽. 표준형 이상에서 의료비 보장 큰 상품으로.</li>
+            <li><strong>모바일 데이터</strong>: 여행지가 섬·외곽 위주라 <strong>커버리지 좋은 통신사</strong> 우선. QR 등록은 출국 당일 공항에서.</li>
+            <li><strong>패스트트랙·입장권·공연·투어</strong>: 같은 상품을 여러 판매처에서 비교해 <strong>가장 저렴한 곳</strong>으로. 아이 요금 구간(만 4세·2세 미만) 반영.</li>
+            </ul>
+            <div class="mat-sec">진행 상태</div>
+            <ul>
+            <li><strong>여행자보험</strong>: 4인 모두 <strong>해외 의료비 보장 큰 플랜</strong>으로 마무리하는 중.</li>
+            <li><strong>모바일 데이터</strong>: 한 분 구매 완료 — 남은 한 분은 출국일에 맞춰 등록.</li>
+            <li><strong>나머지 4종</strong>: 비교표에서 고르기만 남았어요 → <strong>결재2</strong>.</li>
+            </ul>
+            <p class="mat-foot">같은 상품이라도 판매처마다 아이 요금 기준이 달라서, 결제 직전에 나이 구간만 한 번 더 확인해요</p>
           </div>
         </div>
       </div>
@@ -940,11 +979,11 @@
         </div>
         <div class="msg-item">
           <div class="msg-ico">🏠</div>
-          <div class="msg-bubble"><div class="msg-meta">아인하우스 파트</div>샘플 2종 개인결제창 링크가 도착했어요. 주방놀이 색상만 화이트나 옐로우로 골라 주시면 결제·발송으로 넘어가고, 유아 헤어핀 10장 초안도 담백한 말투로 정리해 뒀어요.</div>
+          <div class="msg-bubble"><div class="msg-meta">아인하우스 파트</div>헤어핀 릴스는 밤에 올린 게 반응이 아쉬워서 보관했어요. 낮·저녁 골든타임에 다시 올릴 담백한 후킹 3종과 공식 로고까지 준비해 뒀고, 주방놀이 샘플은 개인결제창 링크까지 받아 뒀으니 색상만 골라 주세요.</div>
         </div>
         <div class="msg-item">
           <div class="msg-ico">✈️</div>
-          <div class="msg-bubble"><div class="msg-meta">가족여행 파트</div>일정표 3종이랑 날짜별 5장, 준비물까지 다 끝냈어요. 항공사에서 좌석 안내가 와서 유료 좌석을 잡을지만 정해 주시면 되고, 입국신고 시점과 여권·보험 확인이 남았어요.</div>
+          <div class="msg-bubble"><div class="msg-meta">가족여행 파트</div>사전 입국신고 알림은 출발 3일 전으로 걸어 뒀고, 필수 6종 최저가 비교표도 나왔어요. 좌석은 무료 연석 먼저 잡고 당일 앞열로 바꾸는 쪽으로 정리했으니, 남은 건 여권·보험·예매 세 가지예요.</div>
         </div>
         <div class="msg-item">
           <div class="msg-ico">💼</div>
@@ -967,8 +1006,8 @@
         <div class="msg-item">
           <div class="msg-ico">✈️</div>
           <div class="msg-bubble">
-            <div class="msg-meta">결재2 · 가족여행 · 확인 2건</div>사전 입국신고 알림을 언제로 걸지 정해 주시고, 여권 유효기간·네 분 여행자보험 가입 여부만 알려 주세요. 둘째 날 오전은 팀별로 달라 안 정하는 걸로 정리했어요.
-            <div class="msg-note">채팅 답장: 결재2 알림설정 / 결재2 여권확인</div>
+            <div class="msg-meta">결재2 · 가족여행 · 남은 준비 3건</div>입국신고 알림은 출발 3일 전으로 등록해 뒀고, 좌석도 무료 연석 + 당일 앞열 변경으로 정리했어요. 남은 건 여권 만료일 확인, 4인 여행자보험 마무리, 입장권·투어 예매 세 가지예요. 비교표에 가장 저렴한 곳으로 정리해 뒀으니 어느 것부터 진행할지만 알려 주세요.
+            <div class="msg-note">채팅 답장: 결재2 예매진행 / 결재2 여권확인</div>
           </div>
         </div>
         <div class="msg-item">
@@ -990,13 +1029,6 @@
           <div class="msg-bubble">
             <div class="msg-meta">결재5 · 아인하우스 · 주방놀이 색상</div>샘플 개인결제창이 열렸어요. 주방놀이를 화이트로 보낼지 옐로우로 보낼지 알려 주시면 팀장님께 바로 회신하고, 결제는 대표님이 하시면 돼요.
             <div class="msg-note">채팅 답장: 결재5 화이트 / 결재5 옐로우</div>
-          </div>
-        </div>
-        <div class="msg-item">
-          <div class="msg-ico">🪟</div>
-          <div class="msg-bubble">
-            <div class="msg-meta">결재6 · 가족여행 · 항공 좌석</div>맨 앞자리는 선택이 안 되고, 가는 편은 2번째 열 한 자리·오는 편은 뒤쪽 한 자리만 유료로 열려 있어요. 지금 유료 좌석을 잡을지, 체크인 때 무료 배정으로 갈지 정해 주세요.
-            <div class="msg-note">채팅 답장: 결재6 좌석결제 / 결재6 무료배정</div>
           </div>
         </div>
       </div>
@@ -1063,7 +1095,7 @@
           <div class="sched-title">🏠 브랜드 공구 회신 감시</div>
           <span class="sched-time">매일 10:00 · 14:00 · 18:00</span>
         </div>
-        <p class="sched-desc">샘플 2종 개인결제창 링크가 도착했어요. 색상만 정하면 결제·발송 단계로 넘어가고, 결제·발송 안내는 하루 세 번 확인해 바로 정리해 보고해요.</p>
+        <p class="sched-desc">샘플 개인결제창 링크까지 받아서 색상만 정하면 결제·발송 단계예요. 헤어핀 릴스는 밤 업로드 반응이 아쉬워 보관하고 골든타임 재업로드용 후킹 3종을 준비했어요. 결제·발송 안내는 하루 세 번 확인해 바로 정리해 보고해요.</p>
 <div class="mat-wrap">
           <input class="ctrl" type="checkbox" id="w-ah-hook" />
           <input class="ctrl" type="checkbox" id="w-ah-biz" />
@@ -1101,10 +1133,11 @@
             <p class="mat-foot">공식: 인지부조화 + 구체적 숫자 + 강한 소재를 한 문장에 묶기</p>
           </div>
           <div class="mat-box" id="box-w-ah-biz">
-            <h4>📦 브랜드 공구 · 댓글 관리 현황</h4>
-            <div class="pill-row"><span class="pill">샘플 결제창 도착</span><span class="pill">색상 선택 대기</span><span class="pill">매일 10·14·18시 감시</span><span class="pill">댓글 재개 방식 선택 대기</span></div>
+            <h4>📦 브랜드 공구 · 릴스 · 댓글 관리 현황</h4>
+            <div class="pill-row"><span class="pill">샘플 결제창 링크 수신</span><span class="pill">색상 선택 대기</span><span class="pill">릴스 재업로드 대기</span><span class="pill">매일 10·14·18시 감시</span><span class="pill">댓글 재개 방식 선택 대기</span></div>
             <ul>
-            <li><strong>공구 1곳</strong>: 샘플 2종 <strong>개인결제창 링크 도착</strong> → 색상(화이트/옐로우)만 정하면 결제·발송 단계.</li>
+            <li><strong>공구 1곳</strong>: 샘플 2종 <strong>개인결제창 링크 수신 완료</strong> → 색상(화이트/옐로우)만 정하면 결제·발송 단계.</li>
+            <li><strong>릴스</strong>: 1차 테스트는 밤 업로드라 반응이 아쉬워 보관 → 골든타임 재업로드용 후킹 3종·공식 투명 로고 준비 완료.</li>
             <li><strong>회신 감시</strong>: 매일 10·14·18시 자동 확인 — 결제·발송 안내가 오면 바로 보고.</li>
             <li><strong>댓글 관리</strong>: 계정 제한으로 중단. 재개 방식 두 가지 — ① 스텝 계정으로 4시간마다 5~6건씩 문구를 바꿔서 ② 본계정으로 직접 달아 보기.</li>
             <li><strong>확인된 것</strong>: 본계정으로는 연달아 달아도 제한이 없다는 관찰 → 스텝 계정만 막히는 차이는 재개 전에 확인이 필요해요.</li>
@@ -1155,7 +1188,7 @@
           <div class="sched-title">✈️ 가족여행 출국 전 준비</div>
           <span class="sched-time">출발 전 1회</span>
         </div>
-        <p class="sched-desc">좌석 안내 메일이 와서 유료 좌석 선택 여부만 남았어요. 사전 입국신고·모바일 체크인 알림은 출발 시각에 맞춰 걸어 둘게요.</p>
+        <p class="sched-desc">사전 입국신고·모바일 체크인 알림은 출발 시각에 맞춰 등록해 뒀어요. 좌석은 무료 연석 먼저 → 당일 앞열 변경으로 정리했고, 필수 6종 비교표에서 예매만 고르면 됩니다.</p>
 <div class="mat-wrap">
           <input class="ctrl" type="checkbox" id="w-pq-route" />
           <input class="ctrl" type="checkbox" id="w-pq-check" />
@@ -1181,9 +1214,9 @@
           <div class="mat-box" id="box-w-pq-check">
             <h4>✅ 출국 전 체크 3</h4>
             <ul>
-            <li><strong>서류·보험</strong>: 여권 유효기간 6개월 이상(아이들 여권 포함) · 영문 가족관계증명서 1부 · 4인 여행자보험(해외실손 포함).</li>
-            <li><strong>사전 입국신고</strong>: 출국 며칠 전으로 제출 시점 정하기 → 제출 후 확인서를 휴대폰에 저장.</li>
-            <li><strong>항공·장비</strong>: 유료 좌석 선택 여부(맨 앞자리 불가) · 유아 요람 불가 · 접이식 웨건은 10kg·158cm 이하 무료 위탁.</li>
+            <li><strong>서류·보험</strong>: 여권 유효기간 6개월 이상(아이들 여권 포함) · 영문 가족관계증명서 1부 · 4인 여행자보험(해외 상해·질병 의료비 중심).</li>
+            <li><strong>사전 입국신고</strong>: 출발 3일 전 오전 알림 등록 완료 — 제출 후 확인서(QR)를 휴대폰에 저장.</li>
+            <li><strong>항공·장비</strong>: 무료 연석 먼저 지정 · 당일 앞열 변경 요청 · 유아 요람 불가 · 접이식 웨건은 무게·크기 조건 맞으면 무료 위탁.</li>
             </ul>
           </div>
         </div>
@@ -1269,18 +1302,18 @@
         </div>
         <div class="stat-card">
           <div class="stat-label">정기·예약 스케줄</div>
-          <div class="stat-val">5건 가동</div>
-          <div class="stat-sub">파트별 자동 확인</div>
+          <div class="stat-val">5건 + 2건</div>
+          <div class="stat-sub">파트 자동 확인 · 여행 예약 2건</div>
         </div>
         <div class="stat-card">
           <div class="stat-label">결정 대기</div>
-          <div class="stat-val">6건</div>
-          <div class="stat-sub">오늘 새로 2건 추가</div>
+          <div class="stat-val">5건</div>
+          <div class="stat-sub">밤사이 2건 정리</div>
         </div>
         <div class="stat-card">
           <div class="stat-label">오늘 리뷰</div>
           <div class="stat-val">20건 완료</div>
-          <div class="stat-sub">대기 133건 남음</div>
+          <div class="stat-sub">11/30 완료 · 대기 133건</div>
         </div>
       </div>
 
@@ -1300,12 +1333,13 @@
       <div class="card">
         <div class="detail-head">
           <div class="detail-title">🏠 아인하우스 파트</div>
-          <span class="badge wait">색상 선택 대기</span>
+          <span class="badge wait">색상 선택 · 릴스 재업로드</span>
         </div>
         <ul class="detail-list">
-          <li><strong>브랜드 공구</strong>: 샘플 2종 개인결제창 링크 도착 — 색상만 정하면 결제·발송.</li>
+          <li><strong>브랜드 공구</strong>: 샘플 개인결제창 링크 수신 — 색상만 정하면 결제·발송.</li>
+          <li><strong>릴스</strong>: 밤 업로드 반응 저조로 보관 → 골든타임 후킹 3종·공식 투명 로고 준비.</li>
           <li><strong>회신 감시</strong>: 매일 10·14·18시 자동 확인.</li>
-          <li><strong>SNS</strong>: 릴스 후킹 자료 완료 · 유아 헤어핀 10장 초안 완료.</li>
+          <li><strong>SNS</strong>: 유아 헤어핀 10장 초안 완료.</li>
           <li><strong>댓글</strong>: 재개 방식 선택 대기.</li>
         </ul>
       </div>
@@ -1313,12 +1347,12 @@
       <div class="card">
         <div class="detail-head">
           <div class="detail-title">✈️ 가족여행 파트</div>
-          <span class="badge wait">출국 전 대기</span>
+          <span class="badge wait">준비 3건 진행 중</span>
         </div>
         <ul class="detail-list">
-          <li><strong>완료</strong>: 가족 일정표 3종 · 날짜별 5장 · 준비물 리스트 · 출국 전 체크사항.</li>
-          <li><strong>확정</strong>: 둘째 날 오전은 팀별로 달라 선택 안 함.</li>
-          <li><strong>대기</strong>: 유료 좌석 선택 여부 · 사전 입국신고 알림 시점 · 여권·보험 확인.</li>
+          <li><strong>완료</strong>: 일정표 3종 · 날짜별 5장 · 준비물 · 필수 6종 최저가 비교표 · 입국신고 알림 등록.</li>
+          <li><strong>확정</strong>: 좌석은 무료 연석 먼저 + 당일 앞열 변경 · 둘째 날 오전은 팀별로 선택 안 함.</li>
+          <li><strong>대기</strong>: 여권 만료일 확인 · 여행자보험 마무리 · 입장권·투어 예매.</li>
         </ul>
       </div>
 
@@ -1356,12 +1390,14 @@
         <p class="hero-desc">체크 표시를 눌러 완료 여부를 표시할 수 있어요.</p>
         <div style="margin-top: 12px;">
           <label class="memo-item"><input type="checkbox" /><span>🎨 1편 7컷 대본 피드백 (통과 or 수정)</span></label>
+          <label class="memo-item"><input type="checkbox" /><span>🏠 헤어핀 릴스 올릴 시간 정하기 (오전 10 / 낮 12 / 밤 9)</span></label>
           <label class="memo-item"><input type="checkbox" /><span>🏠 주방놀이 색상 정하기 (화이트 / 옐로우)</span></label>
           <label class="memo-item"><input type="checkbox" /><span>🏠 샘플 2종 개인결제창 결제하기</span></label>
           <label class="memo-item"><input type="checkbox" /><span>🏠 유아 헤어핀 10장 초안 직접 써보기</span></label>
           <label class="memo-item"><input type="checkbox" /><span>🏠 댓글 재개 방식 정하기 (4시간간격 or 본계정테스트)</span></label>
-          <label class="memo-item"><input type="checkbox" /><span>✈️ 유료 좌석 잡을지 정하기 (지금 결제 or 체크인 배정)</span></label>
-          <label class="memo-item"><input type="checkbox" /><span>✈️ 사전 입국신고 제출 &amp; 여권 · 보험 확인</span></label>
+          <label class="memo-item"><input type="checkbox" /><span>✈️ 무료 연석 먼저 지정 · 당일 앞열 변경 요청</span></label>
+          <label class="memo-item"><input type="checkbox" /><span>✈️ 여권 만료일 확인 &amp; 4인 여행자보험 마무리</span></label>
+          <label class="memo-item"><input type="checkbox" /><span>✈️ 입장권 · 투어 예매 고르기 (필수 6종 비교표)</span></label>
           <label class="memo-item"><input type="checkbox" /><span>💼 조건 맞는 새 공고 확인 (데스크·검진 제외, 전달만)</span></label>
           <label class="memo-item"><input type="checkbox" /><span>✍️ 사진 대기 2건 올릴지 정하기</span></label>
         </div>
