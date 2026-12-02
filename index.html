@@ -506,6 +506,9 @@
     #m-ah-hp:checked ~ .mat-chips label[for="m-ah-hp"] { background: var(--brown); border-color: var(--brown-dark); color: #fff; }
     #m-ah-hp:checked ~ .mat-chips label[for="m-ah-hp"]::after { content: " ▴ 접기"; }
     #m-ah-hp:checked ~ #box-m-ah-hp { display: block; }
+    #m-ah-plate:checked ~ .mat-chips label[for="m-ah-plate"] { background: var(--brown); border-color: var(--brown-dark); color: #fff; }
+    #m-ah-plate:checked ~ .mat-chips label[for="m-ah-plate"]::after { content: " ▴ 접기"; }
+    #m-ah-plate:checked ~ #box-m-ah-plate { display: block; }
     #m-lm-plan:checked ~ .mat-chips label[for="m-lm-plan"] { background: var(--brown); border-color: var(--brown-dark); color: #fff; }
     #m-lm-plan:checked ~ .mat-chips label[for="m-lm-plan"]::after { content: " ▴ 접기"; }
     #m-lm-plan:checked ~ #box-m-lm-plan { display: block; }
@@ -597,7 +600,7 @@
         <div class="hero-tag">👑 아인하우스 비서실 본부</div>
         <h2 class="hero-title">대표님, 아띠와 5개 파트가 대기 중이에요</h2>
         <p class="hero-desc">방이나 파트 배지를 눌러 보세요. 파트별 최근 보고와 지금 기다리는 일을 바로 볼 수 있어요.</p>
-        <p class="hero-desc" style="margin-top: 8px; font-size: 11.5px;">☀️ <b>12/02 12:00 기준</b> 업데이트 · 오전 진행분까지 반영했어요</p>
+        <p class="hero-desc" style="margin-top: 8px; font-size: 11.5px;">🌙 <b>12/02 18:30 기준</b> 업데이트 · 오후 진행분까지 반영했어요</p>
       </div>
 
       <input class="ctrl" type="checkbox" id="motion-on" checked />
@@ -635,8 +638,9 @@
         <ul class="detail-list">
           <li>지금 <strong>5개 파트 · 정기 스케줄 5건</strong>에 여행 예약 2건까지 함께 조율하고 있어요.</li>
           <li><strong>결정·확인 대기 4건</strong>: 결재1 러브먼데이 1편 대본 · 결재2 여행 남은 준비 · 결재3 리뷰 사진 여부 · 결재4 댓글 재개 방식.</li>
-          <li>오늘 오전 마무리한 것: <strong>쿠팡 리뷰 10건</strong> · <strong>네이버 포인트 적립 리뷰 5건</strong> · <strong>릴스 후킹 문구 피드백</strong> — 남편일자리 오전 점검은 새 공고 0건이었어요.</li>
-          <li>계속 챙기는 것: <strong>샘플 도착 확인</strong> · <strong>공항 패스트트랙 일정 정정</strong> · <strong>리뷰 대기 109건</strong> · <strong>여행 남은 준비 2건</strong>.</li>
+          <li>오늘 마무리한 것: <strong>쿠팡 리뷰 20건</strong> · <strong>네이버 포인트 적립 6건</strong> · <strong>아동 실내복 구매확정</strong> · <strong>식판 공구 촬영 레퍼런스 6건 정리</strong>.</li>
+          <li>조건이 바뀐 것: 남편일자리는 <strong>주말(토·일) 근무를 빼고 평일(월~금) 파트타임만</strong> 찾아요.</li>
+          <li>계속 챙기는 것: <strong>샘플 도착 확인</strong> · <strong>공항 패스트트랙 일정 정정</strong> · <strong>리뷰 대기 99건</strong> · <strong>여행 남은 준비 2건</strong>.</li>
           <li>조율 중: <strong>공항 패스트트랙 일정·출국 미팅시간 정정</strong> — 판매처가 오는 편 도착 시각을 출발로 잡아 다시 요청 중이고, 답장은 대표님이 직접 하고 있어요.</li>
           <li>목록 전체는 <strong>💬 회의실 › ✅ 결재대기</strong>에 정리해 뒀고, 항목마다 <strong>채팅 답장 예시</strong>를 붙여 뒀어요.</li>
           <li>채팅에 <strong>결재1</strong>~<strong>결재4</strong>처럼 번호로 답하시면 해당 파트가 그 자리에서 움직여요.</li>
@@ -715,11 +719,12 @@
       <div class="card dept-card" id="det-ah">
         <div class="detail-head">
           <div class="detail-title">🏠 아인하우스 파트</div>
-          <span class="badge wait">샘플 발송 시작 · 후킹 문구 조율 중</span>
+          <span class="badge wait">샘플 발송 시작 · 식판 레퍼런스 정리</span>
         </div>
         <ul class="detail-list">
           <li><strong>샘플 2종 발송 시작</strong>: 개인결제창 결제에 이어 <strong>화이트 색상 회신</strong>까지 마쳤고, 어제 <strong>택배 발송</strong>까지 확인했어요. 도착하면 검수·촬영부터 들어갑니다.</li>
           <li><strong>플리마켓 인터뷰</strong>: <strong>5문항 답변 초안 완성</strong> — 자기소개·시작 계기·운영 방향·앞으로 계획·참여 계기까지 친근한 톤으로 잡았어요. 문장만 봐 주시면 바로 쓸 수 있습니다.</li>
+          <li><strong>식판 공구 레퍼런스</strong>: 반응이 터진 게시물 <strong>릴스 3건·카드뉴스 3건</strong>을 장면과 촬영 각도까지 <strong>전체 정리해 전달</strong>했어요 — 8컷만 순서대로 찍으면 편집이 바로 끝나는 컷 리스트예요.</li>
           <li><strong>다음 단계</strong>: 샘플이 도착하면 <strong>공급가·공구 일정</strong>을 브랜드와 협의해 공구 주차·상품 구성을 확정할게요.</li>
           <li><strong>릴스 후킹 조율</strong>: 새로 주신 첫 문구는 <strong>판매자 홍보로 먼저 읽혀 반만 솔깃</strong>하다고 봤어요. 대표님이 직접 잡으신 <strong>“아들맘은 잠시 눈감아주세요”</strong> 방향을 그대로 가는 걸 추천했고, 대안 2줄도 같이 보냈습니다.</li>
           <li><strong>올리는 때</strong>: 육아맘이 깨어 있는 <strong>오전 10시 · 낮 12시 · 밤 9시</strong> 중 고르시면 그 시간에 맞춰 자막만 바꿔 올릴 준비가 돼 있어요.</li>
@@ -732,11 +737,13 @@
           <input class="ctrl" type="checkbox" id="m-ah-hook" />
           <input class="ctrl" type="checkbox" id="m-ah-biz" />
           <input class="ctrl" type="checkbox" id="m-ah-hp" />
+          <input class="ctrl" type="checkbox" id="m-ah-plate" />
           <div class="mat-chips">
             <span class="mat-label">📂 바로가기</span>
             <label class="mat-chip" for="m-ah-hook">📌 릴스 후킹 모음</label>
             <label class="mat-chip" for="m-ah-biz">📦 공구·댓글 현황</label>
             <label class="mat-chip" for="m-ah-hp">✂️ 헤어핀 10장 초안</label>
+            <label class="mat-chip" for="m-ah-plate">🎬 식판 촬영 8컷</label>
           </div>
           <div class="mat-box" id="box-m-ah-hook">
             <h4>🎬 릴스 3초 후킹 · 5초 컷 공식</h4>
@@ -807,6 +814,29 @@
             <li>평소 쓰시는 담백한 말투 그대로, 유행어는 넣지 않기.</li>
             </ul>
             <p class="mat-foot">직접 한 번 써보시고 어색한 장만 보여 주시면 그 장만 다시 다듬어 드릴게요</p>
+          </div>
+          <div class="mat-box" id="box-m-ah-plate">
+            <h4>🎬 도자기 식판 공구 · 촬영 8컷</h4>
+            <div class="pill-row"><span class="pill">45도 하이앵글</span><span class="pill">90도 톱뷰</span><span class="pill">아이 얼굴은 옆·뒤로</span></div>
+            <div class="mat-sec">1~4컷 · 후킹 &amp; 스펙 증명</div>
+            <ul>
+            <li><strong>1컷</strong> 한 손으로 식판 들고 주걱으로 김 나는 밥 푸는 손 (45도)</li>
+            <li><strong>2컷</strong> 쓰던 실리콘 식판의 물자국·기름기 근접 (90도) — 첫 2~3초에 넣으면 신뢰가 확 올라가요</li>
+            <li><strong>3컷</strong> 식판 뒤집어 바닥 국내생산 각인을 손가락으로 콕 짚기 (45도 근접)</li>
+            <li><strong>4컷</strong> 보울에 자를 세워 깊이 실측 (45도 사선)</li>
+            </ul>
+            <div class="mat-sec">5~8컷 · 조리 &amp; 실사용</div>
+            <ul>
+            <li><strong>5컷</strong> 반찬 담은 식판째 전자레인지·에어프라이어에 넣기 (45도 대각)</li>
+            <li><strong>6컷</strong> 2구·3구·5구 음식 담아 1~2초씩 컷 전환 (90도 톱뷰)</li>
+            <li><strong>7컷</strong> 식판 차곡차곡 포개기 + 양옆 손잡이 잡고 들기 (45도 넓게)</li>
+            <li><strong>8컷</strong> 아이가 식판 앞에서 직접 먹는 모습 (눈높이, 얼굴은 옆·뒤로)</li>
+            </ul>
+            <div class="mat-sec">카드뉴스용 정지 사진 4장</div>
+            <ul>
+            <li>빈 2구·3구·5구·보울 전체 풀샷 (화이트 배경) · 식기세척기 수납 · 이유식 보울 · 바닥 각인 근접</li>
+            </ul>
+            <p class="mat-foot">45도 하이앵글과 90도 톱뷰 두 각도만 번갈아 써도 화면이 깔끔하게 붙어요</p>
           </div>
           <div class="mat-box" id="box-m-ah-biz">
             <h4>📦 브랜드 공구 · 릴스 · 댓글 관리 현황</h4>
@@ -898,11 +928,11 @@
       <div class="card dept-card" id="det-hb">
         <div class="detail-head">
           <div class="detail-title">💼 남편일자리 파트</div>
-          <span class="badge">12/2 오전 신규 0건 · 기존 후보 유지</span>
+          <span class="badge">평일 파트타임만 · 신규 0건</span>
         </div>
         <ul class="detail-list">
-          <li><strong>조건</strong>: 집에서 대중교통 30분 안팎 · 하루 4~6시간 단축·파트타임 · 10시 이후 출근.</li>
-          <li><strong>오늘 11시 점검</strong>: 조건을 다 맞는 신규 <strong>0건</strong> — 시간은 맞아도 상담·영업이거나 거리가 넘는 후보만 있어 제외했어요.</li>
+          <li><strong>조건</strong>: 집에서 대중교통 30분 안팎 · 하루 4~6시간 단축·파트타임 · 10시 이후 출근 · <strong>주말(토·일) 빼고 평일(월~금)만</strong>.</li>
+          <li><strong>오늘 점검</strong>: 오전·오후 모두 조건에 맞는 평일 신규 <strong>0건</strong> — 오후에 올라온 1건은 <strong>주말 근무</strong>라 빼 달라고 하셔서 제외했어요.</li>
           <li><strong>기존 후보</strong>: 앞서 전달한 <strong>24분 · 10시~16시 주 4일 사무 비서</strong> 건은 아직 모집 중이에요. 학력·업태만 확인해 주세요.</li>
           <li><strong>참고</strong>: 게재 기간이 짧은 공고가 많아 마감이 임박한 건은 다음 점검에서 다시 확인할게요. 지원·전화는 제가 하지 않아요.</li>
           <li><strong>확인할 점</strong>: 학력 요건과 사업체 업태 — 자격 조건이 걸리면 후보에서 빼야 해요.</li>
@@ -921,9 +951,9 @@
           </div>
           <div class="mat-box" id="box-m-hb-criteria">
             <h4>🎯 탐색 기준</h4>
-            <div class="pill-row"><span class="pill">집에서 25~30분</span><span class="pill">하루 4~6시간</span><span class="pill">주 2~5일</span><span class="pill">12/2 오전 신규 0건</span></div>
+            <div class="pill-row"><span class="pill">집에서 25~30분</span><span class="pill">하루 4~6시간</span><span class="pill">평일만 · 주말 제외</span><span class="pill">평일 신규 0건</span></div>
             <ul>
-            <li><strong>시간</strong>: ① 10시 이후 출근 ~ 18~19시 퇴근 ② 9시 출근이면 16시 이전 퇴근. 7시간 이상 풀타임은 제외.</li>
+            <li><strong>시간</strong>: ① 10시 이후 출근 ~ 18~19시 퇴근 ② 9시 출근이면 16시 이전 퇴근. 7시간 이상 풀타임은 제외. <strong>주말(토·일) 근무 제외, 평일(월~금)만</strong>.</li>
             <li><strong>직무</strong>: 가벼운 사무·안내·총무·방사선사 파트·카페·매장.</li>
             <li><strong>제외</strong>: 아르바이트·병원·한의원 <strong>데스크</strong>, <strong>검진파트</strong>(남성 채용이 어려운 자리), 체력노동·청소, 콜센터·TM, 위촉·수수료 영업, 자격 필수 관리직, 성별·연령 제한.</li>
             <li><strong>확인</strong>: 목록의 근무시간과 공고 본문이 다른 경우가 많아 본문까지 확인.</li>
@@ -932,9 +962,9 @@
           <div class="mat-box" id="box-m-hb-progress">
             <h4>📋 탐색 흐름 · 남은 확인</h4>
             <ul>
-            <li><strong>최근</strong>: 12/2 오전 11시 점검에서는 새로 맞는 건이 0건이었어요. 앞서 전달한 24분 거리 · 10~16시 주 4일 사무 비서 건은 그대로 후보로 두고 학력·업태를 확인 중입니다.</li>
-            <li><strong>패턴</strong>: 10시 이후 출근 사무·총무 파트는 거의 없고, 9시 출근을 허용하면 카운터 사무·전산입력이 후보에 오름(대부분 풀타임). 데스크·검진파트는 이번에 제외.</li>
-            <li><strong>남은 확인</strong>: 면허·학력 요건, 주말 근무 수용 여부, 마감 임박 공고.</li>
+            <li><strong>최근</strong>: 12/2 오전·오후 점검 모두 평일 조건 신규가 0건이었어요. 오후에 올라온 1건은 주말 근무라 빼 달라는 지시로 제외했습니다. 앞서 전달한 24분 거리 · 10~16시 주 4일 사무 비서 건은 그대로 후보로 두고 학력·업태를 확인 중입니다.</li>
+            <li><strong>패턴</strong>: 10시 이후 출근 사무·총무 파트는 거의 없고, 9시 출근을 허용하면 카운터 사무·전산입력이 후보에 오름(대부분 풀타임). 데스크·검진파트와 주말 근무 자리는 제외.</li>
+            <li><strong>남은 확인</strong>: 면허·학력 요건, 마감 임박 공고.</li>
             <li><strong>방침</strong>: 새 공고를 <strong>찾아서 전달하는 데까지</strong>만 — 전화·지원·면접 조치는 하지 않음.</li>
             </ul>
           </div>
@@ -944,12 +974,13 @@
       <div class="card dept-card" id="det-rv">
         <div class="detail-head">
           <div class="detail-title">✍️ 쿠팡·네이버리뷰 파트</div>
-          <span class="badge">오늘 15건 완료</span>
+          <span class="badge">오늘 26건 완료</span>
         </div>
         <ul class="detail-list">
           <li><strong>오늘 오전</strong>: 쿠팡 예전 배송분 <strong>10건</strong> 작성 완료 — 사진 없이 텍스트로 쓰고 등록 확인창과 '작성한 리뷰' 원문 대조까지 마쳤어요. 오늘 새로 유입된 미작성 건은 없었어요.</li>
-          <li><strong>네이버</strong>: 적립 배지가 붙은 <strong>5건</strong> 작성 완료 — 건당 적립이 들어왔어요. 남은 44건은 적립 배지가 없어 규칙대로 쓰지 않았습니다.</li>
-          <li><strong>진행</strong>: 누적 작성 <strong>188건</strong> · 남은 대기 <strong>109건</strong>.</li>
+          <li><strong>오늘 오후</strong>: 쿠팡 <strong>10건</strong> 더 작성 완료 — 대기 건이 <strong>두 자릿수(99건)</strong>로 내려왔어요.</li>
+          <li><strong>네이버</strong>: 적립 배지가 붙은 <strong>5건</strong>(오전) + <strong>1건</strong>(오후) 작성 완료. 아동 실내복 <strong>구매확정</strong>까지 마쳐 적립을 받았고, 그 상품 리뷰 <strong>1건</strong>이 새로 열려 <strong>내일 오전</strong>에 쓸게요.</li>
+          <li><strong>진행</strong>: 누적 작성 <strong>198건</strong> · 남은 대기 <strong>99건</strong>.</li>
           <li><strong>사진</strong>: 최근 배송분 <strong>32건</strong>과 사진 대기 <strong>2건</strong>은 사진 확인 전이라 그대로 뒀어요 — 올릴 품목이 있는지만 알려 주시면 됩니다 → <strong>결재3</strong>.</li>
         </ul>
 <div class="mat-wrap">
@@ -1003,7 +1034,7 @@
         </div>
         <div class="msg-item">
           <div class="msg-ico">🏠</div>
-          <div class="msg-bubble"><div class="msg-meta">아인하우스 파트</div>샘플 2종은 발송이 시작돼 도착을 기다리고 있어요. 플리마켓 인터뷰 5문항 답변 초안도 완성했고, 헤어핀 릴스는 새로 주신 첫 문구보다 직접 잡으신 “아들맘은 잠시 눈감아주세요” 방향을 추천드렸어요 — 대안 두 줄도 같이 보냈으니 골라 주세요.</div>
+          <div class="msg-bubble"><div class="msg-meta">아인하우스 파트</div>샘플 2종은 발송이 시작돼 도착을 기다리고 있어요. 식판 공구는 잘 터진 게시물 6건의 장면·촬영 각도를 전체 정리해 전달했고, 플리마켓 인터뷰 5문항 답변 초안도 완성했어요. 헤어핀 릴스는 새로 주신 첫 문구보다 직접 잡으신 “아들맘은 잠시 눈감아주세요” 방향을 추천드렸어요 — 대안 두 줄도 같이 보냈으니 골라 주세요.</div>
         </div>
         <div class="msg-item">
           <div class="msg-ico">✈️</div>
@@ -1011,11 +1042,11 @@
         </div>
         <div class="msg-item">
           <div class="msg-ico">💼</div>
-          <div class="msg-bubble"><div class="msg-meta">남편일자리 파트</div>오늘 오전 11시 점검에서는 조건에 맞는 새 공고가 없었어요(0건). 앞서 전달한 24분 · 10시~16시 주 4일 사무 비서 건은 아직 모집 중이니 학력·업태만 확인해 보세요. 데스크·검진파트는 계속 빼고 찾을게요.</div>
+          <div class="msg-bubble"><div class="msg-meta">남편일자리 파트</div>오늘 오전·오후 점검 모두 평일 조건에 맞는 새 공고가 없었어요(오후 1건은 주말 근무라 제외). 이제 주말은 빼고 평일 파트타임만 찾을게요. 앞서 전달한 24분 · 10시~16시 주 4일 사무 비서 건은 아직 모집 중이니 학력·업태만 확인해 보세요.</div>
         </div>
         <div class="msg-item">
           <div class="msg-ico">✍️</div>
-          <div class="msg-bubble"><div class="msg-meta">쿠팡·네이버리뷰 파트</div>오늘 오전 쿠팡 예전 배송분 10건과 네이버 적립 5건을 썼어요. 누적 188건, 대기 109건이고, 최근 배송분 32건과 사진 대기 2건은 사진 올릴 품목만 정해 주시면 그대로 반영할게요.</div>
+          <div class="msg-bubble"><div class="msg-meta">쿠팡·네이버리뷰 파트</div>오늘 쿠팡 20건과 네이버 적립 6건을 썼고, 아동 실내복 구매확정까지 마쳐 대기 건이 99건으로 내려왔어요(누적 198건). 그 상품 리뷰 1건이 새로 열려 내일 오전에 쓰고, 최근 배송분 32건과 사진 대기 2건은 사진 올릴 품목만 정해 주시면 그대로 반영할게요.</div>
         </div>
       </div>
 
@@ -1037,7 +1068,7 @@
         <div class="msg-item">
           <div class="msg-ico">✍️</div>
           <div class="msg-bubble">
-            <div class="msg-meta">결재3 · 쿠팡·네이버리뷰 · 사진 여부</div>오늘 오전 쿠팡 10건 · 네이버 적립 5건을 끝냈고, 누적 188건 · 대기 109건이에요. 최근 배송분 32건과 사진 대기 2건이 남았으니, 사진 올리실 품목이 있으면 채팅으로 보내 주시고 없으면 사진 없이 계속 쓸게요.
+            <div class="msg-meta">결재3 · 쿠팡·네이버리뷰 · 사진 여부</div>오늘 쿠팡 20건 · 네이버 적립 6건을 끝냈고, 누적 198건 · 대기 99건이에요. 최근 배송분 32건과 사진 대기 2건이 남았으니, 사진 올리실 품목이 있으면 채팅으로 보내 주시고 없으면 사진 없이 계속 쓸게요.
             <div class="msg-note">채팅 답장: 결재3 사진없이 / 결재3 사진올릴게</div>
           </div>
         </div>
@@ -1074,7 +1105,7 @@
           <div class="sched-title">✍️ 쿠팡·네이버리뷰 작성</div>
           <span class="sched-time">매일 09:30 · 16:00</span>
         </div>
-        <p class="sched-desc">오늘 오전 쿠팡 예전 배송분 10건과 네이버 적립 5건을 썼어요. 누적 188건, 대기 109건이고, 최근 배송분 32건과 사진 대기 2건은 사진 올릴 품목만 정해 주시면 그대로 반영할게요. 네이버는 적립되는 건만 골라 써요.</p>
+        <p class="sched-desc">오늘 쿠팡 20건(오전 10 · 오후 10)과 네이버 적립 6건을 썼고, 아동 실내복 구매확정까지 마쳤어요. 누적 198건, 대기 99건이고, 최근 배송분 32건과 사진 대기 2건은 사진 올릴 품목만 정해 주시면 그대로 반영할게요. 네이버는 적립되는 건만 골라 써요.</p>
 <div class="mat-wrap">
           <input class="ctrl" type="checkbox" id="w-rv-routine" />
           <input class="ctrl" type="checkbox" id="w-rv-rule" />
@@ -1112,7 +1143,7 @@
           <div class="sched-title">🏠 브랜드 공구 회신 감시</div>
           <span class="sched-time">매일 10:00 · 14:00 · 18:00</span>
         </div>
-        <p class="sched-desc">샘플 2종은 발송이 시작돼 도착을 기다리고 있어요. 도착하면 검수·촬영하고 공급가·공구 일정 협의로 넘어갑니다. 플리마켓 인터뷰 5문항 답변 초안도 완성했고, 릴스는 “딸맘 특권” 5컷을 준비해 두고 첫 문구를 다듬는 중이에요. 샘플·공급가·공구 일정 안내는 하루 세 번 확인해 바로 보고해요.</p>
+        <p class="sched-desc">샘플 2종은 발송이 시작돼 도착을 기다리고 있어요. 도착하면 검수·촬영하고 공급가·공구 일정 협의로 넘어갑니다. 식판 공구는 반응이 터진 게시물 6건(릴스 3·카드뉴스 3)의 장면·촬영 각도를 전체 정리해 전달했고, 플리마켓 인터뷰 5문항 답변 초안도 완성했어요. 릴스는 “딸맘 특권” 5컷을 준비해 두고 첫 문구를 다듬는 중이에요. 샘플·공급가·공구 일정 안내는 하루 세 번 확인해 바로 보고해요.</p>
 <div class="mat-wrap">
           <input class="ctrl" type="checkbox" id="w-ah-hook" />
           <input class="ctrl" type="checkbox" id="w-ah-biz" />
@@ -1182,7 +1213,7 @@
           <div class="sched-title">💼 남편일자리 신규 공고 확인</div>
           <span class="sched-time">매일 11:00 · 17:00</span>
         </div>
-        <p class="sched-desc">집에서 30분 안팎, 하루 4~6시간 단축·파트타임 조건에 맞는 새 공고만 골라 전달해요. 오늘 오전 11시 점검에서는 조건에 맞는 새 공고가 0건이었어요. 앞서 전달한 후보는 그대로 두고, 데스크·검진파트는 검색에서 빼며 전화·지원 같은 후속 조치는 하지 않아요.</p>
+        <p class="sched-desc">집에서 30분 안팎, 하루 4~6시간 단축·파트타임 조건에 맞는 새 공고만 골라 전달해요. 이제 <b>주말(토·일)은 빼고 평일(월~금)만</b> 봐요. 오늘 오전·오후 점검 모두 평일 조건 신규가 0건이었어요. 앞서 전달한 후보는 그대로 두고, 데스크·검진파트는 검색에서 빼며 전화·지원 같은 후속 조치는 하지 않아요.</p>
 <div class="mat-wrap">
           <input class="ctrl" type="checkbox" id="w-hb-criteria" />
           <input class="ctrl" type="checkbox" id="w-hb-progress" />
@@ -1193,9 +1224,9 @@
           </div>
           <div class="mat-box" id="box-w-hb-criteria">
             <h4>🎯 탐색 기준</h4>
-            <div class="pill-row"><span class="pill">집에서 25~30분</span><span class="pill">하루 4~6시간</span><span class="pill">주 2~5일</span><span class="pill">12/2 오전 신규 0건</span></div>
+            <div class="pill-row"><span class="pill">집에서 25~30분</span><span class="pill">하루 4~6시간</span><span class="pill">평일만 · 주말 제외</span><span class="pill">평일 신규 0건</span></div>
             <ul>
-            <li><strong>시간</strong>: ① 10시 이후 출근 ~ 18~19시 퇴근 ② 9시 출근이면 16시 이전 퇴근. 7시간 이상 풀타임은 제외.</li>
+            <li><strong>시간</strong>: ① 10시 이후 출근 ~ 18~19시 퇴근 ② 9시 출근이면 16시 이전 퇴근. 7시간 이상 풀타임은 제외. <strong>주말(토·일) 근무 제외, 평일(월~금)만</strong>.</li>
             <li><strong>직무</strong>: 가벼운 사무·안내·총무·방사선사 파트·카페·매장.</li>
             <li><strong>제외</strong>: 아르바이트·병원·한의원 <strong>데스크</strong>, <strong>검진파트</strong>(남성 채용이 어려운 자리), 체력노동·청소, 콜센터·TM, 위촉·수수료 영업, 자격 필수 관리직, 성별·연령 제한.</li>
             <li><strong>확인</strong>: 목록의 근무시간과 공고 본문이 다른 경우가 많아 본문까지 확인.</li>
@@ -1204,9 +1235,9 @@
           <div class="mat-box" id="box-w-hb-progress">
             <h4>📋 탐색 흐름 · 남은 확인</h4>
             <ul>
-            <li><strong>최근</strong>: 12/2 오전 11시 점검에서는 새로 맞는 건이 0건이었어요. 앞서 전달한 24분 거리 · 10~16시 주 4일 사무 비서 건은 그대로 후보로 두고 학력·업태를 확인 중입니다.</li>
-            <li><strong>패턴</strong>: 10시 이후 출근 사무·총무 파트는 거의 없고, 9시 출근을 허용하면 카운터 사무·전산입력이 후보에 오름(대부분 풀타임). 데스크·검진파트는 이번에 제외.</li>
-            <li><strong>남은 확인</strong>: 면허·학력 요건, 주말 근무 수용 여부, 마감 임박 공고.</li>
+            <li><strong>최근</strong>: 12/2 오전·오후 점검 모두 평일 조건 신규가 0건이었어요. 오후에 올라온 1건은 주말 근무라 빼 달라는 지시로 제외했습니다. 앞서 전달한 24분 거리 · 10~16시 주 4일 사무 비서 건은 그대로 후보로 두고 학력·업태를 확인 중입니다.</li>
+            <li><strong>패턴</strong>: 10시 이후 출근 사무·총무 파트는 거의 없고, 9시 출근을 허용하면 카운터 사무·전산입력이 후보에 오름(대부분 풀타임). 데스크·검진파트와 주말 근무 자리는 제외.</li>
+            <li><strong>남은 확인</strong>: 면허·학력 요건, 마감 임박 공고.</li>
             <li><strong>방침</strong>: 새 공고를 <strong>찾아서 전달하는 데까지</strong>만 — 전화·지원·면접 조치는 하지 않음.</li>
             </ul>
           </div>
@@ -1342,8 +1373,8 @@
         </div>
         <div class="stat-card">
           <div class="stat-label">오늘 리뷰</div>
-          <div class="stat-val">15건</div>
-          <div class="stat-sub">12/2 오전 쿠팡 10 + 적립 5 · 대기 109건</div>
+          <div class="stat-val">26건</div>
+          <div class="stat-sub">12/2 쿠팡 20 + 네이버 6 · 대기 99건</div>
         </div>
       </div>
 
@@ -1363,7 +1394,7 @@
       <div class="card">
         <div class="detail-head">
           <div class="detail-title">🏠 아인하우스 파트</div>
-          <span class="badge wait">샘플 발송 시작 · 후킹 문구 조율 중</span>
+          <span class="badge wait">샘플 발송 시작 · 식판 레퍼런스 정리</span>
         </div>
         <ul class="detail-list">
           <li><strong>브랜드 공구</strong>: 샘플 2종 발송 시작 → 도착 대기.</li>
@@ -1372,6 +1403,7 @@
           <li><strong>릴스</strong>: “딸맘 특권” 5컷 준비 완료 · 첫 문구는 “아들맘은 잠시 눈감아주세요” 방향 추천, 조율 중.</li>
           <li><strong>회신 감시</strong>: 매일 10·14·18시 자동 확인.</li>
           <li><strong>SNS</strong>: 유아 헤어핀 10장 초안 완료.</li>
+          <li><strong>식판 공구</strong>: 잘 터진 게시물 6건(릴스 3·카드뉴스 3) 촬영 각도·장면 전체 정리 전달 완료.</li>
           <li><strong>댓글</strong>: 재개 방식 선택 대기.</li>
         </ul>
       </div>
@@ -1392,11 +1424,11 @@
       <div class="card">
         <div class="detail-head">
           <div class="detail-title">💼 남편일자리 파트</div>
-          <span class="badge">12/2 오전 신규 0건</span>
+          <span class="badge">평일만 · 신규 0건</span>
         </div>
         <ul class="detail-list">
-          <li><strong>조건</strong>: 30분 안팎 거리 · 하루 4~6시간 · 10시 이후 출근.</li>
-          <li><strong>오늘</strong>: 11시 점검 신규 0건 · 기존 후보(24분 · 10~16시 주 4일 · 사무 비서) 유지.</li>
+          <li><strong>조건</strong>: 30분 안팎 거리 · 하루 4~6시간 · 10시 이후 출근 · 주말 제외(평일만).</li>
+          <li><strong>오늘</strong>: 오전·오후 점검 평일 신규 0건(오후 1건은 주말이라 제외) · 기존 후보(24분 · 10~16시 주 4일 · 사무 비서) 유지.</li>
           <li><strong>확인</strong>: 학력 요건 · 사업체 업태.</li>
           <li><strong>제외</strong>: 데스크(아르바이트·병원·한의원)·검진파트.</li>
           <li><strong>방침</strong>: 새 공고 전달까지만 — 전화·지원은 하지 않음.</li>
@@ -1406,13 +1438,13 @@
       <div class="card">
         <div class="detail-head">
           <div class="detail-title">✍️ 쿠팡·네이버리뷰 파트</div>
-          <span class="badge">오늘 15건 완료</span>
+          <span class="badge">오늘 26건 완료</span>
         </div>
         <ul class="detail-list">
-          <li><strong>오늘</strong>: 오전 쿠팡 10건 · 네이버 적립 5건 완료.</li>
-          <li><strong>대기</strong>: 누적 작성 188건 · 남은 109건.</li>
+          <li><strong>오늘</strong>: 쿠팡 20건(오전 10 · 오후 10) · 네이버 적립 6건(오전 5 · 오후 1) 완료.</li>
+          <li><strong>대기</strong>: 누적 작성 198건 · 남은 99건(두 자릿수).</li>
           <li><strong>확인</strong>: 최근 배송분 32건 + 사진 대기 2건 사진 업로드 여부 결정 대기.</li>
-          <li><strong>적립</strong>: 네이버는 적립 배지 5건만 씀 — 남은 44건은 배지 없음.</li>
+          <li><strong>적립</strong>: 아동 실내복 구매확정으로 적립 수령 · 그 상품 리뷰 1건은 내일 오전 작성.</li>
         </ul>
       </div>
     </section>
@@ -1430,6 +1462,7 @@
           <label class="memo-item"><input type="checkbox" /><span>🏠 유아 헤어핀 10장 초안 직접 써보기</span></label>
           <label class="memo-item"><input type="checkbox" /><span>🏠 플리마켓 인터뷰 답변 톤 확인하기</span></label>
           <label class="memo-item"><input type="checkbox" /><span>🏠 샘플 도착 확인 → 검수·촬영하고 공급가·공구 일정 정하기</span></label>
+          <label class="memo-item"><input type="checkbox" /><span>🏠 도자기 식판 촬영 8컷 순서대로 찍기 (45도·90도 두 각도)</span></label>
           <label class="memo-item"><input type="checkbox" /><span>🏠 댓글 재개 방식 정하기 (4시간간격 or 본계정테스트)</span></label>
           <label class="memo-item"><input type="checkbox" /><span>✈️ 여권 만료일 확인 (아이들 여권 포함)</span></label>
           <label class="memo-item"><input type="checkbox" /><span>✈️ 패스트트랙 일정·출국 미팅시간 정정 확인</span></label>
@@ -1438,6 +1471,7 @@
           <label class="memo-item"><input type="checkbox" /><span>✈️ 체크인 때 무료 연석·당일 앞열 변경 요청</span></label>
           <label class="memo-item"><input type="checkbox" /><span>💼 전달받은 공고 학력·업태 확인</span></label>
           <label class="memo-item"><input type="checkbox" /><span>✍️ 최근 배송분 32건 + 사진 대기 2건 올릴지 정하기</span></label>
+          <label class="memo-item"><input type="checkbox" /><span>✍️ 내일 오전 새로 열린 실내복 리뷰 1건</span></label>
         </div>
       </div>
     </section>
